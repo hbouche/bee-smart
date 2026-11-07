@@ -65,25 +65,47 @@ export function HeroVideoPlayer() {
       video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
     }
 
-    const onResize = () => configureVideoSource();
+    const onBreakpointChange = () => configureVideoSource();
     const onMotionChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
         video.pause();
         setIsPlaying(false);
-      } else if (!userHasPausedRef.current) {
+      } else if (!userHasPausedRef.current && isIntersecting) {
         video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
       }
     };
 
-    mobileMql.addEventListener("change", onResize);
-    window.addEventListener("resize", onResize, { passive: true });
+    let isIntersecting = true;
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isIntersecting = !!entry?.isIntersecting;
+          if (!video) return;
+          if (!isIntersecting) {
+            if (!video.paused) {
+              video.pause();
+            }
+          } else {
+            if (!userHasPausedRef.current && !reducedMotionMql.matches) {
+              video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+            }
+          }
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(video);
+    }
+
+    mobileMql.addEventListener("change", onBreakpointChange);
     reducedMotionMql.addEventListener("change", onMotionChange);
 
     return () => {
       video.removeEventListener("play", onPlay);
       video.removeEventListener("pause", onPause);
-      mobileMql.removeEventListener("change", onResize);
-      window.removeEventListener("resize", onResize);
+      if (observer) observer.disconnect();
+      mobileMql.removeEventListener("change", onBreakpointChange);
       reducedMotionMql.removeEventListener("change", onMotionChange);
     };
   }, []);

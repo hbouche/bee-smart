@@ -179,36 +179,54 @@ export function EmpresasCanvas() {
       drawDataFlow(w * 0.5 + Math.min(180, w * 0.32) * 0.5, bY - 15, w * 0.8 - bW * 0.5, bY, t + 0.5, "#F5D061", isStatic);
     }
 
-    function updateCanvasLoop() {
-      if (reducedMotionQuery.matches) {
-        if (animFrameId) {
-          cancelAnimationFrame(animFrameId);
-          animFrameId = null;
-        }
-        drawAnatomy(0.5, true);
-        if (statusRef.current) statusRef.current.textContent = "Modo Estático (Movimiento Reducido Detectado)";
-      } else {
-        if (statusRef.current) statusRef.current.textContent = "Supervisión Humana Conceptual";
-        if (!animFrameId) {
-          function loop(now: number) {
-            if (reducedMotionQuery.matches) {
-              drawAnatomy(0.5, true);
-              animFrameId = null;
-              return;
-            }
-            const elapsed = (now - startTime) / 1000;
-            drawAnatomy(elapsed, false);
-            animFrameId = requestAnimationFrame(loop);
-          }
-          animFrameId = requestAnimationFrame(loop);
-        }
+    let isIntersecting = false;
+
+    function stopLoop() {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
       }
     }
 
-    const onMotionChange = () => updateCanvasLoop();
+    function startLoop() {
+      if (reducedMotionQuery.matches) {
+        stopLoop();
+        drawAnatomy(0.5, true);
+        if (statusRef.current) statusRef.current.textContent = "Modo Estático (Movimiento Reducido Detectado)";
+        return;
+      }
+      if (statusRef.current) statusRef.current.textContent = "Supervisión Humana Conceptual";
+      if (!isIntersecting) {
+        stopLoop();
+        return;
+      }
+      if (!animFrameId) {
+        function loop(now: number) {
+          if (!isIntersecting || reducedMotionQuery.matches) {
+            animFrameId = null;
+            return;
+          }
+          const elapsed = (now - startTime) / 1000;
+          drawAnatomy(elapsed, false);
+          animFrameId = requestAnimationFrame(loop);
+        }
+        animFrameId = requestAnimationFrame(loop);
+      }
+    }
+
+    const onMotionChange = () => {
+      if (reducedMotionQuery.matches) {
+        stopLoop();
+        drawAnatomy(0.5, true);
+        if (statusRef.current) statusRef.current.textContent = "Modo Estático (Movimiento Reducido Detectado)";
+      } else {
+        startLoop();
+      }
+    };
+
     const onResize = () => {
       resizeCanvas();
-      if (reducedMotionQuery.matches) {
+      if (reducedMotionQuery.matches || !isIntersecting) {
         drawAnatomy(0.5, true);
       }
     };
@@ -217,10 +235,30 @@ export function EmpresasCanvas() {
     window.addEventListener("resize", onResize);
 
     resizeCanvas();
-    updateCanvasLoop();
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isIntersecting = !!entry?.isIntersecting;
+          if (isIntersecting) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(canvas);
+    } else {
+      isIntersecting = true;
+      startLoop();
+    }
 
     return () => {
-      if (animFrameId) cancelAnimationFrame(animFrameId);
+      stopLoop();
+      if (observer) observer.disconnect();
       reducedMotionQuery.removeEventListener("change", onMotionChange);
       window.removeEventListener("resize", onResize);
     };

@@ -61,6 +61,10 @@ export function AmbientPointer() {
         cancelAnimationFrame(rafId);
         rafId = null;
       }
+      if (scrollRafId) {
+        cancelAnimationFrame(scrollRafId);
+        scrollRafId = null;
+      }
     }
 
     function onVisibilityChange() {
@@ -74,12 +78,16 @@ export function AmbientPointer() {
       }
     }
 
+    let scrollRafId: number | null = null;
     function onScroll() {
-      if (!isTrackingActive || !studioBg) return;
-      const scrolled = window.scrollY;
-      if (scrolled < 1600) {
-        studioBg.style.transform = `translate3d(0, ${(scrolled * 0.06).toFixed(2)}px, 0)`;
-      }
+      if (!isTrackingActive || !studioBg || scrollRafId !== null) return;
+      scrollRafId = requestAnimationFrame(() => {
+        const scrolled = window.scrollY;
+        if (scrolled < 1600 && studioBg) {
+          studioBg.style.transform = `translate3d(0, ${(scrolled * 0.06).toFixed(2)}px, 0)`;
+        }
+        scrollRafId = null;
+      });
     }
 
     function start() {
@@ -109,6 +117,10 @@ export function AmbientPointer() {
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = null;
+      }
+      if (scrollRafId) {
+        cancelAnimationFrame(scrollRafId);
+        scrollRafId = null;
       }
       if (glow) {
         glow.style.transform = "";
