@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "../site-chrome";
 import { EmpresasCanvas } from "./empresas-canvas";
@@ -122,12 +123,23 @@ export default function EmpresasPage() {
             </p>
           </div>
 
-          <div className="opp-card">
-            <div className="opp-num">03 / DOCUMENTOS</div>
-            <h3 className="opp-title">Procesamiento de facturas</h3>
-            <p className="opp-text">
-              Lectura, extracción y conciliación de documentos de compra y venta contra órdenes existentes sin captura manual de datos.
-            </p>
+          <div className="opp-card opp-card-visual">
+            <img
+              src="/images/bee-smart-empresas-precosto-v1-1280.webp"
+              srcSet="/images/bee-smart-empresas-precosto-v1-640.webp 640w, /images/bee-smart-empresas-precosto-v1-1280.webp 1280w"
+              sizes="(max-width: 980px) 100vw, 400px"
+              alt="Equipo operativo conciliando facturas y órdenes de compra con asistencia de IA"
+              loading="lazy"
+              className="card-bg-photo"
+            />
+            <div className="card-bg-veil" aria-hidden="true" />
+            <div className="card-visual-content">
+              <div className="opp-num">03 / DOCUMENTOS</div>
+              <h3 className="opp-title">Procesamiento de facturas</h3>
+              <p className="opp-text">
+                Lectura, extracción y conciliación de documentos de compra y venta contra órdenes existentes sin captura manual de datos.
+              </p>
+            </div>
           </div>
 
           <div className="opp-card">
@@ -138,12 +150,24 @@ export default function EmpresasPage() {
             </p>
           </div>
 
-          <div className="opp-card">
-            <div className="opp-num">05 / EQUIPO</div>
-            <h3 className="opp-title">Onboarding y capacitación</h3>
-            <p className="opp-text">
-              Sistemas de consulta interna entrenados exclusivamente sobre los manuales, políticas y procedimientos operativos de tu negocio.
-            </p>
+          <div className="opp-card opp-card-visual">
+            <img
+              src="/images/ingredienta-session-1280.webp"
+              srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w"
+              sizes="(max-width: 980px) 100vw, 400px"
+              alt="Humberto Bouché liderando una sesión de adopción de ecosistema de IA junto al equipo de Ingredienta"
+              loading="lazy"
+              className="card-bg-photo"
+              style={{ objectPosition: "center 35%" }}
+            />
+            <div className="card-bg-veil" aria-hidden="true" />
+            <div className="card-visual-content">
+              <div className="opp-num">05 / EQUIPO</div>
+              <h3 className="opp-title">Onboarding y capacitación</h3>
+              <p className="opp-text">
+                Sistemas de consulta interna entrenados exclusivamente sobre los manuales, políticas y procedimientos operativos de tu negocio.
+              </p>
+            </div>
           </div>
 
           <div className="opp-card">
@@ -214,12 +238,24 @@ export default function EmpresasPage() {
             </p>
           </div>
 
-          <div className="step-card">
-            <div className="step-badge-large">02</div>
-            <h3 className="step-card-title">Implementación con Supervisión</h3>
-            <p className="step-card-text">
-              Conectamos los modelos con tus herramientas cotidianas y capacitamos a tu equipo en la dirección de agentes y control de compuertas de supervisión.
-            </p>
+          <div className="step-card step-card-visual">
+            <img
+              src="/images/ingredienta-session-1280.webp"
+              srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w"
+              sizes="(max-width: 980px) 100vw, 420px"
+              alt="Sesión de implementación y supervisión de IA en sala de juntas de Ingredienta"
+              loading="lazy"
+              className="card-bg-photo"
+              style={{ objectPosition: "55% 30%" }}
+            />
+            <div className="card-bg-veil" aria-hidden="true" />
+            <div className="card-visual-content">
+              <div className="step-badge-large">02</div>
+              <h3 className="step-card-title">Implementación con Supervisión</h3>
+              <p className="step-card-text">
+                Conectamos los modelos con tus herramientas cotidianas y capacitamos a tu equipo en la dirección de agentes y control de compuertas de supervisión.
+              </p>
+            </div>
           </div>
 
           <div className="step-card">
@@ -233,26 +269,50 @@ export default function EmpresasPage() {
       </section>
 
       {/* Section 5: IA 101 Corp Card */}
-      <section className="corp-training-card" aria-label="Capacitación corporativa">
-        <div>
+      <section className="corp-training-card corp-training-showcase" aria-label="Capacitación corporativa">
+        <div className="corp-training-copy">
           <div className="eyebrow eyebrow-cyan">CAPACITACIÓN EJECUTIVA IN-COMPANY</div>
           <h2 style={{ fontSize: "28px", fontWeight: 900, color: "var(--text-pure)", marginBottom: "14px" }}>
             Taller Corporativo IA 101
           </h2>
-          <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: "16px" }}>
+          <p style={{ fontSize: "15px", color: "var(--text-high)", lineHeight: 1.65, marginBottom: "16px" }}>
             Sesión intensiva privada para comités ejecutivos y mandos medios. Alineamos a tu liderazgo sobre capacidades reales, riesgos, gobernanza y aplicaciones prioritarias en tu sector.
           </p>
           <span className="price-historical-tag">
             Referencia histórica: desde USD 500 (servicio IA 101 corporativo). Consulta precio y condiciones vigentes antes de coordinar.
           </span>
+
+          <div className="corp-training-actions">
+            <a href="/agenda/" className="btn btn-gold">
+              Agendar llamada de diagnóstico
+            </a>
+            <a href="https://wa.me/50764301378" target="_blank" rel="noopener noreferrer" className="btn btn-glass">
+              Consultar por WhatsApp
+            </a>
+          </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px", justifyContent: "center" }}>
-          <a href="/agenda/" className="btn btn-gold btn-block">
-            Agendar llamada de diagnóstico
-          </a>
-          <a href="https://wa.me/50764301378" target="_blank" rel="noopener noreferrer" className="btn btn-glass btn-block">
-            Consultar por WhatsApp
-          </a>
+
+        <div className="corp-training-gallery" aria-label="Evidencia de sesiones corporativas en vivo">
+          <figure className="corp-session-frame corp-session-primary">
+            <img
+              src="/images/capacidad-interna-session.webp"
+              srcSet="/images/capacidad-interna-session-640.webp 640w, /images/capacidad-interna-session.webp 960w"
+              sizes="(max-width: 980px) 100vw, 280px"
+              alt="Humberto Bouché presentando arquitectura de Capacidad Interna ante un equipo directivo"
+              loading="lazy"
+            />
+            <figcaption className="corp-session-caption">Capacidad Interna · Sesión Directiva</figcaption>
+          </figure>
+          <figure className="corp-session-frame corp-session-secondary">
+            <img
+              src="/images/ingredienta-session-1280.webp"
+              srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w"
+              sizes="(max-width: 980px) 100vw, 280px"
+              alt="Capacitación ejecutiva sobre ecosistema de IA en las instalaciones de Ingredienta"
+              loading="lazy"
+            />
+            <figcaption className="corp-session-caption">Ecosistema de IA · Caso Ingredienta</figcaption>
+          </figure>
         </div>
       </section>
 

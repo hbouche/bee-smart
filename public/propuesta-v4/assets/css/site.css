@@ -28,8 +28,8 @@
 
   --text-pure: #FFFFFF;
   --text-high: #E2EDFC;
-  --text-muted: rgba(210, 228, 252, 0.75);
-  --text-dim: rgba(180, 205, 238, 0.50);
+  --text-muted: rgba(210, 228, 252, 0.80);
+  --text-dim: rgba(186, 212, 245, 0.72);
 
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-card: rgba(100, 160, 240, 0.18);
@@ -42,6 +42,9 @@
   --radius-lg: 22px;
   --radius-xl: 32px;
 
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -51,6 +54,19 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-base);
   color: var(--text-high);
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.28) #061122;
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.24);
+  color: var(--text-pure);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan-bright);
+  outline-offset: 3px;
 }
 
 body {
@@ -664,5 +680,365 @@ body {
 @media (prefers-reduced-motion: reduce) and (max-width: 768px) {
   .motion-stage-container {
     background-image: url('/propuesta-v4/assets/images/motion-v3-mobile-hero.png');
+  }
+}
+
+/* ==========================================================================
+   DESIGN ENGINEERING POLISH: INTERIOR PAGES (EMIL-DESIGN-ENG & CRAFT-FLOOR)
+   ========================================================================== */
+
+.fact-number,
+.fact-val,
+.spec-val,
+.opp-num,
+.audience-num,
+.module-num,
+.step-badge-large,
+.step-icon {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Retratos Editoriales: Humberto Bouché (IA para Todos & Contacto) */
+.instructor-card,
+.profile-card {
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+}
+
+.instructor-portrait-frame,
+.profile-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold);
+  background: #061122;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.instructor-portrait-img,
+.profile-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 54% 18%;
+  display: block;
+  transition: transform 260ms var(--ease-out-strong);
+}
+
+.instructor-portrait-frame::after,
+.profile-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 17, 34, 0) 52%,
+    rgba(6, 17, 34, 0.86) 100%
+  );
+  pointer-events: none;
+}
+
+.instructor-portrait-frame .instructor-tag,
+.profile-portrait-badge {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 17, 34, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 208, 97, 0.32);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-pure);
+}
+
+.profile-portrait-badge small {
+  color: var(--cyan-bright);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+/* Tarjeta Hero con Cabecera Fotográfica en IA para Todos */
+.hero-session-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-session-media {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-session-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+  display: block;
+  transition: transform 280ms var(--ease-out-strong);
+}
+
+.hero-session-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 17, 34, 0.35) 0%,
+    rgba(8, 20, 40, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-session-badges {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-pill-gold,
+.session-pill-cyan {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.session-pill-gold {
+  color: var(--gold-champagne);
+  background: rgba(6, 17, 34, 0.82);
+  border: 1px solid var(--border-gold);
+}
+
+.session-pill-cyan {
+  color: var(--cyan-bright);
+  background: rgba(6, 17, 34, 0.82);
+  border: 1px solid var(--border-active);
+}
+
+.hero-session-body {
+  padding: 24px 28px 28px;
+}
+
+/* Tarjetas de Módulos, Oportunidades y Metodología con Velo Oscuro */
+.module-card-visual,
+.opp-card-visual,
+.step-card-visual {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  opacity: 0.42;
+  filter: saturate(0.92) contrast(1.04);
+  transition: transform 280ms var(--ease-out-strong), opacity 220ms ease;
+}
+
+.card-bg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    165deg,
+    rgba(6, 17, 34, 0.90) 0%,
+    rgba(10, 26, 50, 0.84) 55%,
+    rgba(6, 17, 34, 0.94) 100%
+  );
+}
+
+.card-visual-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.module-card-visual p,
+.opp-card-visual .opp-text,
+.step-card-visual .step-card-text {
+  color: var(--text-high);
+}
+
+/* Taller Corporativo IA 101: Galería de Sesiones Reales (Empresas) */
+.corp-training-showcase {
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+}
+
+.corp-training-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.corp-training-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.corp-session-frame {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background: #061122;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.corp-session-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  display: block;
+  transition: transform 260ms var(--ease-out-strong);
+}
+
+.corp-session-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 17, 34, 0) 50%,
+    rgba(6, 17, 34, 0.90) 100%
+  );
+  pointer-events: none;
+}
+
+.corp-session-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--text-pure);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+/* Píldoras del Ecosistema con Logos Oficiales (public/brands/) */
+.tool-pill-brand {
+  padding: 5px 14px 5px 7px;
+  gap: 8px;
+  transition:
+    transform 160ms var(--ease-out-strong),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.tool-pill-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 3px;
+}
+
+.tool-pill-logo-light {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.tool-pill-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Hover States protegidos para punteros finos (emil-design-eng) */
+@media (hover: hover) and (pointer: fine) {
+  .instructor-card:hover .instructor-portrait-img,
+  .profile-card:hover .profile-portrait-img,
+  .hero-session-card:hover .hero-session-img,
+  .corp-session-frame:hover img {
+    transform: scale(1.03);
+  }
+
+  .module-card-visual:hover .card-bg-photo,
+  .opp-card-visual:hover .card-bg-photo,
+  .step-card-visual:hover .card-bg-photo {
+    transform: scale(1.04);
+    opacity: 0.52;
+  }
+
+  .tool-pill-brand:hover {
+    transform: translateY(-1px);
+    background: rgba(14, 38, 72, 0.95);
+  }
+}
+
+@media (max-width: 980px) {
+  .instructor-card,
+  .profile-card {
+    grid-template-columns: 1fr;
+  }
+
+  .instructor-portrait-frame,
+  .profile-portrait-frame {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .corp-training-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .corp-training-gallery {
+    grid-template-columns: 1fr;
   }
 }

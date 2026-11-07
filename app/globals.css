@@ -28,8 +28,8 @@
 
   --text-pure: #FFFFFF;
   --text-high: #E2EDFC;
-  --text-muted: rgba(210, 228, 252, 0.75);
-  --text-dim: rgba(180, 205, 238, 0.50);
+  --text-muted: rgba(210, 228, 252, 0.80);
+  --text-dim: rgba(186, 212, 245, 0.72);
 
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-card: rgba(100, 160, 240, 0.18);
@@ -42,6 +42,9 @@
   --radius-lg: 22px;
   --radius-xl: 32px;
 
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -51,6 +54,19 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-base);
   color: var(--text-high);
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.28) #061122;
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.24);
+  color: var(--text-pure);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan-bright);
+  outline-offset: 3px;
 }
 
 body {
@@ -374,11 +390,20 @@ body {
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  transition: all 0.25s ease;
+  transition:
+    transform 150ms var(--ease-out-strong),
+    box-shadow 180ms var(--ease-out-strong),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
   cursor: pointer;
   border: none;
   text-align: center;
   font-family: var(--font-sans);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-gold {
@@ -914,7 +939,7 @@ dialog.mobile-nav-dialog::backdrop {
       height: 8px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.25);
-      transition: all 0.3s;
+      transition: background-color 200ms var(--ease-out-strong), box-shadow 200ms var(--ease-out-strong);
     }
     .phase-dot.active {
       background: var(--cyan-bright);
@@ -932,7 +957,14 @@ dialog.mobile-nav-dialog::backdrop {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
+      transition:
+        transform 150ms var(--ease-out-strong),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    }
+    .video-ctrl-btn:active {
+      transform: scale(0.97);
     }
     .video-ctrl-btn:hover {
       background: rgba(255, 255, 255, 0.16);
@@ -942,7 +974,7 @@ dialog.mobile-nav-dialog::backdrop {
 
     /* Clients Bar */
     .clients-section {
-      padding: 50px 0;
+      padding: 54px 0;
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(8, 22, 43, 0.35);
@@ -954,37 +986,78 @@ dialog.mobile-nav-dialog::backdrop {
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-dim);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
     .clients-grid {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
     .client-badge {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      padding: 8px 18px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(12, 30, 58, 0.65);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition:
+        transform 200ms var(--ease-out-strong),
+        border-color 200ms var(--ease-out-strong),
+        background-color 200ms var(--ease-out-strong);
     }
-    .client-badge:hover {
+    .client-logo-well {
+      width: 68px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .client-logo-well.well-light {
+      background: #F4F7FB;
+    }
+    .client-logo-well.well-taupe {
+      background: #DFDDD9;
+    }
+    .client-logo-well.well-charcoal {
+      background: #23272E;
+    }
+    .client-logo-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .client-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .client-name {
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--text-pure);
-      border-color: var(--gold-champagne);
-      background: rgba(245, 208, 97, 0.08);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
     }
     .client-badge small {
       display: block;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-dim);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
     /* Pillars */
@@ -1005,18 +1078,56 @@ dialog.mobile-nav-dialog::backdrop {
       background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: var(--radius-lg);
-      padding: 26px 20px;
-      transition: all 0.25s;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+      transition:
+        transform 220ms var(--ease-out-strong),
+        border-color 220ms var(--ease-out-strong),
+        box-shadow 220ms var(--ease-out-strong);
     }
-    .pillar-card:hover {
-      border-color: var(--border-active);
-      transform: translateY(-4px);
+    .pillar-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #050E1D;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .pillar-card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 17, 34, 0.06) 0%,
+        rgba(6, 17, 34, 0.25) 55%,
+        rgba(11, 30, 56, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+    .pillar-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 280ms var(--ease-out-strong);
+    }
+    .pillar-card-body {
+      padding: 22px 20px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
     .pillar-num {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.08em;
       color: var(--gold-champagne);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
     }
     .pillar-heading {
       font-size: 18px;
@@ -1025,9 +1136,9 @@ dialog.mobile-nav-dialog::backdrop {
       margin-bottom: 10px;
     }
     .pillar-desc {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     /* Routes Track */
@@ -1044,14 +1155,107 @@ dialog.mobile-nav-dialog::backdrop {
       background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: var(--radius-xl);
-      padding: 40px 32px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      transition:
+        transform 240ms var(--ease-out-strong),
+        border-color 240ms var(--ease-out-strong),
+        box-shadow 240ms var(--ease-out-strong);
     }
     .route-card.highlight {
       border-color: var(--border-gold);
       background: linear-gradient(145deg, rgba(16, 42, 80, 0.85) 0%, rgba(10, 26, 52, 0.95) 100%);
+    }
+    .route-media-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #040B16;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .route-media-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 11, 22, 0.12) 0%,
+        rgba(6, 17, 34, 0.25) 55%,
+        rgba(8, 22, 43, 0.94) 100%
+      );
+      pointer-events: none;
+    }
+    .route-stage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 300ms var(--ease-out-strong);
+    }
+    .route-stage-caption {
+      position: absolute;
+      left: 20px;
+      bottom: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(6, 17, 34, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-gold);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-high);
+      letter-spacing: 0.02em;
+    }
+    .route-stage-caption--cyan {
+      border-color: var(--border-active);
+    }
+    .route-caption-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-champagne);
+      box-shadow: 0 0 8px var(--gold-glow);
+      flex-shrink: 0;
+    }
+    .route-caption-dot--cyan {
+      background: var(--cyan-bright);
+      box-shadow: 0 0 8px var(--cyan-glow);
+    }
+    .route-media-pip {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      z-index: 2;
+      width: 116px;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      background: #061122;
+    }
+    .route-pip-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .route-card-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
     }
     .route-title {
       font-size: 26px;
@@ -1085,15 +1289,40 @@ dialog.mobile-nav-dialog::backdrop {
       font-weight: 900;
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      .client-badge:hover {
+        color: var(--text-pure);
+        border-color: var(--gold-champagne);
+        background: rgba(18, 42, 78, 0.88);
+        transform: translateY(-2px);
+      }
+      .pillar-card:hover {
+        border-color: var(--border-active);
+        transform: translateY(-4px);
+      }
+      .pillar-card:hover .pillar-card-img {
+        transform: scale(1.03);
+      }
+      .route-card:hover {
+        transform: translateY(-3px);
+      }
+      .route-card:hover .route-stage-img {
+        transform: scale(1.025);
+      }
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 980px) {
       .home-hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 30px; }
+      .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pillars-grid { grid-template-columns: repeat(2, 1fr); }
       .routes-grid { grid-template-columns: 1fr; gap: 24px; }
-      .route-card { padding: 30px 24px; }
+      .route-card-body { padding: 26px 22px; }
     }
     @media (max-width: 600px) {
+      .clients-grid { grid-template-columns: 1fr; }
       .pillars-grid { grid-template-columns: 1fr; }
+      .route-media-pip { display: none; }
       .hero-motion-card { padding: 16px; }
       .motion-stage-container {
         aspect-ratio: 9 / 12;
@@ -1913,7 +2142,16 @@ dialog.mobile-nav-dialog::backdrop {
       text-align: center;
       cursor: pointer;
       color: var(--text-high);
-      transition: all 0.2s;
+      font-variant-numeric: tabular-nums;
+      transition:
+        transform 150ms var(--ease-out-strong),
+        border-color 180ms ease,
+        background-color 180ms ease,
+        color 180ms ease;
+    }
+    .day-btn:active,
+    .slot-btn:active {
+      transform: scale(0.97);
     }
     .day-btn:hover {
       border-color: var(--cyan-bright);
@@ -1938,8 +2176,13 @@ dialog.mobile-nav-dialog::backdrop {
       font-size: 13px;
       font-weight: 700;
       color: var(--text-pure);
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: all 0.2s;
+      transition:
+        transform 150ms var(--ease-out-strong),
+        border-color 180ms ease,
+        background-color 180ms ease,
+        color 180ms ease;
     }
     .slot-btn:hover {
       border-color: var(--cyan-bright);
@@ -2286,3 +2529,363 @@ dialog.mobile-nav-dialog::backdrop {
       margin-bottom: 12px;
       letter-spacing: -0.04em;
     }
+
+/* ==========================================================================
+   DESIGN ENGINEERING POLISH: INTERIOR PAGES (EMIL-DESIGN-ENG & CRAFT-FLOOR)
+   ========================================================================== */
+
+.fact-number,
+.fact-val,
+.spec-val,
+.opp-num,
+.audience-num,
+.module-num,
+.step-badge-large,
+.step-icon {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Retratos Editoriales: Humberto Bouché (IA para Todos & Contacto) */
+.instructor-card,
+.profile-card {
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+}
+
+.instructor-portrait-frame,
+.profile-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold);
+  background: #061122;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.instructor-portrait-img,
+.profile-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 54% 18%;
+  display: block;
+  transition: transform 260ms var(--ease-out-strong);
+}
+
+.instructor-portrait-frame::after,
+.profile-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 17, 34, 0) 52%,
+    rgba(6, 17, 34, 0.86) 100%
+  );
+  pointer-events: none;
+}
+
+.instructor-portrait-frame .instructor-tag,
+.profile-portrait-badge {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 17, 34, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 208, 97, 0.32);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-pure);
+}
+
+.profile-portrait-badge small {
+  color: var(--cyan-bright);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+/* Tarjeta Hero con Cabecera Fotográfica en IA para Todos */
+.hero-session-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-session-media {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-session-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+  display: block;
+  transition: transform 280ms var(--ease-out-strong);
+}
+
+.hero-session-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 17, 34, 0.35) 0%,
+    rgba(8, 20, 40, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-session-badges {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-pill-gold,
+.session-pill-cyan {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.session-pill-gold {
+  color: var(--gold-champagne);
+  background: rgba(6, 17, 34, 0.82);
+  border: 1px solid var(--border-gold);
+}
+
+.session-pill-cyan {
+  color: var(--cyan-bright);
+  background: rgba(6, 17, 34, 0.82);
+  border: 1px solid var(--border-active);
+}
+
+.hero-session-body {
+  padding: 24px 28px 28px;
+}
+
+/* Tarjetas de Módulos, Oportunidades y Metodología con Velo Oscuro */
+.module-card-visual,
+.opp-card-visual,
+.step-card-visual {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  opacity: 0.42;
+  filter: saturate(0.92) contrast(1.04);
+  transition: transform 280ms var(--ease-out-strong), opacity 220ms ease;
+}
+
+.card-bg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    165deg,
+    rgba(6, 17, 34, 0.90) 0%,
+    rgba(10, 26, 50, 0.84) 55%,
+    rgba(6, 17, 34, 0.94) 100%
+  );
+}
+
+.card-visual-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.module-card-visual p,
+.opp-card-visual .opp-text,
+.step-card-visual .step-card-text {
+  color: var(--text-high);
+}
+
+/* Taller Corporativo IA 101: Galería de Sesiones Reales (Empresas) */
+.corp-training-showcase {
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+}
+
+.corp-training-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.corp-training-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.corp-session-frame {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background: #061122;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.corp-session-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  display: block;
+  transition: transform 260ms var(--ease-out-strong);
+}
+
+.corp-session-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 17, 34, 0) 50%,
+    rgba(6, 17, 34, 0.90) 100%
+  );
+  pointer-events: none;
+}
+
+.corp-session-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--text-pure);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+/* Píldoras del Ecosistema con Logos Oficiales (public/brands/) */
+.tool-pill-brand {
+  padding: 5px 14px 5px 7px;
+  gap: 8px;
+  transition:
+    transform 160ms var(--ease-out-strong),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.tool-pill-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 3px;
+}
+
+.tool-pill-logo-light {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.tool-pill-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Hover States protegidos para punteros finos (emil-design-eng) */
+@media (hover: hover) and (pointer: fine) {
+  .instructor-card:hover .instructor-portrait-img,
+  .profile-card:hover .profile-portrait-img,
+  .hero-session-card:hover .hero-session-img,
+  .corp-session-frame:hover img {
+    transform: scale(1.03);
+  }
+
+  .module-card-visual:hover .card-bg-photo,
+  .opp-card-visual:hover .card-bg-photo,
+  .step-card-visual:hover .card-bg-photo {
+    transform: scale(1.04);
+    opacity: 0.52;
+  }
+
+  .tool-pill-brand:hover {
+    transform: translateY(-1px);
+    background: rgba(14, 38, 72, 0.95);
+  }
+}
+
+@media (max-width: 980px) {
+  .instructor-card,
+  .profile-card {
+    grid-template-columns: 1fr;
+  }
+
+  .instructor-portrait-frame,
+  .profile-portrait-frame {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .corp-training-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .corp-training-gallery {
+    grid-template-columns: 1fr;
+  }
+}

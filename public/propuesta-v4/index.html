@@ -100,7 +100,7 @@
       height: 8px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.25);
-      transition: all 0.3s;
+      transition: background-color 200ms var(--ease-out-strong), box-shadow 200ms var(--ease-out-strong);
     }
     .phase-dot.active {
       background: var(--cyan-bright);
@@ -118,7 +118,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
+      transition:
+        transform 150ms var(--ease-out-strong),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    }
+    .video-ctrl-btn:active {
+      transform: scale(0.97);
     }
     .video-ctrl-btn:hover {
       background: rgba(255, 255, 255, 0.16);
@@ -128,7 +135,7 @@
 
     /* Clients Bar */
     .clients-section {
-      padding: 50px 0;
+      padding: 54px 0;
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(8, 22, 43, 0.35);
@@ -140,37 +147,78 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-dim);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
     .clients-grid {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
     .client-badge {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      padding: 8px 18px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(12, 30, 58, 0.65);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition:
+        transform 200ms var(--ease-out-strong),
+        border-color 200ms var(--ease-out-strong),
+        background-color 200ms var(--ease-out-strong);
     }
-    .client-badge:hover {
+    .client-logo-well {
+      width: 68px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .client-logo-well.well-light {
+      background: #F4F7FB;
+    }
+    .client-logo-well.well-taupe {
+      background: #DFDDD9;
+    }
+    .client-logo-well.well-charcoal {
+      background: #23272E;
+    }
+    .client-logo-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .client-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .client-name {
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--text-pure);
-      border-color: var(--gold-champagne);
-      background: rgba(245, 208, 97, 0.08);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
     }
     .client-badge small {
       display: block;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-dim);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
     /* Pillars */
@@ -191,18 +239,56 @@
       background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: var(--radius-lg);
-      padding: 26px 20px;
-      transition: all 0.25s;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+      transition:
+        transform 220ms var(--ease-out-strong),
+        border-color 220ms var(--ease-out-strong),
+        box-shadow 220ms var(--ease-out-strong);
     }
-    .pillar-card:hover {
-      border-color: var(--border-active);
-      transform: translateY(-4px);
+    .pillar-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #050E1D;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .pillar-card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 17, 34, 0.06) 0%,
+        rgba(6, 17, 34, 0.25) 55%,
+        rgba(11, 30, 56, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+    .pillar-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 280ms var(--ease-out-strong);
+    }
+    .pillar-card-body {
+      padding: 22px 20px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
     .pillar-num {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.08em;
       color: var(--gold-champagne);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
     }
     .pillar-heading {
       font-size: 18px;
@@ -211,9 +297,9 @@
       margin-bottom: 10px;
     }
     .pillar-desc {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     /* Routes Track */
@@ -230,14 +316,107 @@
       background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: var(--radius-xl);
-      padding: 40px 32px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      transition:
+        transform 240ms var(--ease-out-strong),
+        border-color 240ms var(--ease-out-strong),
+        box-shadow 240ms var(--ease-out-strong);
     }
     .route-card.highlight {
       border-color: var(--border-gold);
       background: linear-gradient(145deg, rgba(16, 42, 80, 0.85) 0%, rgba(10, 26, 52, 0.95) 100%);
+    }
+    .route-media-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #040B16;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .route-media-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 11, 22, 0.12) 0%,
+        rgba(6, 17, 34, 0.25) 55%,
+        rgba(8, 22, 43, 0.94) 100%
+      );
+      pointer-events: none;
+    }
+    .route-stage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 300ms var(--ease-out-strong);
+    }
+    .route-stage-caption {
+      position: absolute;
+      left: 20px;
+      bottom: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(6, 17, 34, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-gold);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-high);
+      letter-spacing: 0.02em;
+    }
+    .route-stage-caption--cyan {
+      border-color: var(--border-active);
+    }
+    .route-caption-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-champagne);
+      box-shadow: 0 0 8px var(--gold-glow);
+      flex-shrink: 0;
+    }
+    .route-caption-dot--cyan {
+      background: var(--cyan-bright);
+      box-shadow: 0 0 8px var(--cyan-glow);
+    }
+    .route-media-pip {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      z-index: 2;
+      width: 116px;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      background: #061122;
+    }
+    .route-pip-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .route-card-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
     }
     .route-title {
       font-size: 26px;
@@ -271,15 +450,40 @@
       font-weight: 900;
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      .client-badge:hover {
+        color: var(--text-pure);
+        border-color: var(--gold-champagne);
+        background: rgba(18, 42, 78, 0.88);
+        transform: translateY(-2px);
+      }
+      .pillar-card:hover {
+        border-color: var(--border-active);
+        transform: translateY(-4px);
+      }
+      .pillar-card:hover .pillar-card-img {
+        transform: scale(1.03);
+      }
+      .route-card:hover {
+        transform: translateY(-3px);
+      }
+      .route-card:hover .route-stage-img {
+        transform: scale(1.025);
+      }
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 980px) {
       .home-hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 30px; }
+      .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pillars-grid { grid-template-columns: repeat(2, 1fr); }
       .routes-grid { grid-template-columns: 1fr; gap: 24px; }
-      .route-card { padding: 30px 24px; }
+      .route-card-body { padding: 26px 22px; }
     }
     @media (max-width: 600px) {
+      .clients-grid { grid-template-columns: 1fr; }
       .pillars-grid { grid-template-columns: 1fr; }
+      .route-media-pip { display: none; }
       .hero-motion-card { padding: 16px; }
       .motion-stage-container {
         aspect-ratio: 9 / 12;
@@ -410,107 +614,13 @@
     </section>
 
     <!-- Clients Bar -->
-    <section class="clients-section" aria-label="Empresas asesoradas">
-      <div class="clients-label">EMPRESAS Y PROYECTOS QUE HAN CONFIADO EN NUESTRA VISIÓN</div>
-      <div class="clients-grid">
-        <div class="client-badge">
-          INGREDIENTA
-          <small>Alimentos & Operaciones</small>
-        </div>
-        <div class="client-badge">
-          CASA MAHANA
-          <small>Hospitalidad</small>
-        </div>
-        <div class="client-badge">
-          SURF SHACK
-          <small>Turismo & Retail</small>
-        </div>
-        <div class="client-badge">
-          SOLUCIONES EXPRESS
-          <small>Servicios Corporativos</small>
-        </div>
-        <div class="client-badge">
-          MAHANA TOURS
-          <small>Turismo Receptivo</small>
-        </div>
-      </div>
-    </section>
+    <section class="clients-section" aria-label="Empresas asesoradas"><div class="clients-label">EMPRESAS Y PROYECTOS QUE HAN CONFIADO EN NUESTRA VISIÓN</div><div class="clients-grid"><div class="client-badge"><div class="client-logo-well well-taupe"><img src="/images/client-ingredienta.png" alt="Logo de Ingredienta" width="255" height="65" loading="lazy" decoding="async" class="client-logo-img"/></div><div class="client-meta"><span class="client-name">Ingredienta</span><small>Alimentos &amp; Operaciones</small></div></div><div class="client-badge"><div class="client-logo-well well-light"><img src="/images/client-casa-mahana.webp" alt="Logo de Casa Mahana" width="204" height="192" loading="lazy" decoding="async" class="client-logo-img"/></div><div class="client-meta"><span class="client-name">Casa Mahana</span><small>Hospitalidad</small></div></div><div class="client-badge"><div class="client-logo-well well-light"><img src="/images/client-soluciones-express.png" alt="Logo de Soluciones Express" width="211" height="219" loading="lazy" decoding="async" class="client-logo-img"/></div><div class="client-meta"><span class="client-name">Soluciones Express</span><small>Servicios Corporativos</small></div></div><div class="client-badge"><div class="client-logo-well well-charcoal"><img src="/images/client-mahana-tours.png" alt="Logo de Mahana Tours" width="148" height="148" loading="lazy" decoding="async" class="client-logo-img"/></div><div class="client-meta"><span class="client-name">Mahana Tours</span><small>Turismo Receptivo</small></div></div><div class="client-badge"><div class="client-logo-well well-light"><img src="/images/client-clinica-piel-lopez-640.webp" alt="Logo de Clínica de la Piel López" width="640" height="213" loading="lazy" decoding="async" class="client-logo-img"/></div><div class="client-meta"><span class="client-name">Clínica de la Piel López</span><small>Salud &amp; Dermatología</small></div></div><div class="client-badge"><div class="client-logo-well well-light"><img src="/images/client-frutas-hoy-panama-640.webp" alt="Logo de Frutas Hoy Panamá" width="640" height="213" loading="lazy" decoding="async" class="client-logo-img"/></div><div class="client-meta"><span class="client-name">Frutas Hoy Panamá</span><small>Agroindustria &amp; Distribución</small></div></div><div class="client-badge"><div class="client-logo-well well-light"><img src="/images/client-abonos-industriales-istmo-640.webp" alt="Logo de Abonos Industriales del Istmo" width="640" height="213" loading="lazy" decoding="async" class="client-logo-img"/></div><div class="client-meta"><span class="client-name">Abonos Industriales del Istmo</span><small>Insumos &amp; Industria</small></div></div><div class="client-badge"><div class="client-logo-well well-light"><img src="/images/client-grupo-martinez-acuacultura-chame-640.webp" alt="Logo de Grupo Martínez Acuacultura" width="640" height="213" loading="lazy" decoding="async" class="client-logo-img"/></div><div class="client-meta"><span class="client-name">Grupo Martínez Acuacultura</span><small>Acuacultura · Chame</small></div></div></div></section>
 
     <!-- 4 Capabilities -->
-    <section class="pillars-section" aria-label="Capacidades centrales">
-      <div class="pillars-header">
-        <div class="eyebrow eyebrow-cyan">CAPACIDADES CENTRALES</div>
-        <h2 class="section-title">Lo que desbloqueamos en tu equipo</h2>
-        <p class="section-subtitle" style="margin: 0 auto;">Cuatro frentes de trabajo complementarios para transformar conocimiento disperso en ejecución sistemática.</p>
-      </div>
-
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-num">01 / ESTRATEGIA</div>
-          <h3 class="pillar-heading">Aprender y organizar</h3>
-          <p class="pillar-desc">Investigar, resumir fuentes complejas, planificar proyectos y convertir flujos de datos en decisiones ejecutivas precisas.</p>
-        </div>
-
-        <div class="pillar-card">
-          <div class="pillar-num">02 / PRODUCCIÓN</div>
-          <h3 class="pillar-heading">Crear contenido</h3>
-          <p class="pillar-desc">Pasar de una idea a texto, imagen, voz, video y publicación multicanal manteniendo identidad de marca y tono editorial.</p>
-        </div>
-
-        <div class="pillar-card">
-          <div class="pillar-num">03 / CONTROL</div>
-          <h3 class="pillar-heading">Automatizar trabajo</h3>
-          <p class="pillar-desc">Conectar herramientas existentes (ERP, CRM, correo, hojas) y ejecutar procesos repetitivos con reglas y validación humana.</p>
-        </div>
-
-        <div class="pillar-card">
-          <div class="pillar-num">04 / INGENIERÍA</div>
-          <h3 class="pillar-heading">Construir soluciones</h3>
-          <p class="pillar-desc">Desarrollar paneles de control a medida, micro-aplicaciones internas, flujos de agentes y productos asistidos por IA.</p>
-        </div>
-      </div>
-    </section>
+    <section class="pillars-section" aria-label="Capacidades centrales"><div class="pillars-header"><div class="eyebrow eyebrow-cyan">CAPACIDADES CENTRALES</div><h2 class="section-title">Lo que desbloqueamos en tu equipo</h2><p class="section-subtitle" style="margin:0 auto">Cuatro frentes de trabajo complementarios para transformar conocimiento disperso en ejecución sistemática.</p></div><div class="pillars-grid"><article class="pillar-card"><div class="pillar-card-media" aria-hidden="true"><img src="/images/home-learning-path-v1-1280.webp" srcSet="/images/home-learning-path-v1-640.webp 640w, /images/home-learning-path-v1-1280.webp 1280w" sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 25vw" alt="Ejecutivo en Ciudad de Panamá organizando estrategia e investigación en su computador portátil" width="1280" height="853" loading="lazy" decoding="async" class="pillar-card-img" style="object-position:38% 24%"/></div><div class="pillar-card-body"><div class="pillar-num">01 / ESTRATEGIA</div><h3 class="pillar-heading">Aprender y organizar</h3><p class="pillar-desc">Investigar, resumir fuentes complejas, planificar proyectos y convertir flujos de datos en decisiones ejecutivas precisas.</p></div></article><article class="pillar-card"><div class="pillar-card-media" aria-hidden="true"><img src="/images/home-content-v1-1003.webp" srcSet="/images/home-content-v1-640.webp 640w, /images/home-content-v1-1003.webp 1003w" sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 25vw" alt="Estudio de producción multimedia con cámara profesional, micrófono, audífonos y guion gráfico" width="1003" height="1568" loading="lazy" decoding="async" class="pillar-card-img" style="object-position:50% 38%"/></div><div class="pillar-card-body"><div class="pillar-num">02 / PRODUCCIÓN</div><h3 class="pillar-heading">Crear contenido</h3><p class="pillar-desc">Pasar de una idea a texto, imagen, voz, video y publicación multicanal manteniendo identidad de marca y tono editorial.</p></div></article><article class="pillar-card"><div class="pillar-card-media" aria-hidden="true"><img src="/images/home-agents-v1-1122.webp" srcSet="/images/home-agents-v1-640.webp 640w, /images/home-agents-v1-1122.webp 1122w" sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 25vw" alt="Criterio humano organizando módulos de flujo y compuertas de control junto a un portátil" width="1122" height="1402" loading="lazy" decoding="async" class="pillar-card-img" style="object-position:52% 40%"/></div><div class="pillar-card-body"><div class="pillar-num">03 / CONTROL</div><h3 class="pillar-heading">Automatizar trabajo</h3><p class="pillar-desc">Conectar herramientas existentes (ERP, CRM, correo, hojas) y ejecutar procesos repetitivos con reglas y validación humana.</p></div></article><article class="pillar-card"><div class="pillar-card-media" aria-hidden="true"><img src="/images/home-coding-v1-1122.webp" srcSet="/images/home-coding-v1-640.webp 640w, /images/home-coding-v1-1122.webp 1122w" sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 25vw" alt="Manos de ingeniero desarrollando código y soluciones asistidas por inteligencia artificial" width="1122" height="1402" loading="lazy" decoding="async" class="pillar-card-img" style="object-position:50% 45%"/></div><div class="pillar-card-body"><div class="pillar-num">04 / INGENIERÍA</div><h3 class="pillar-heading">Construir soluciones</h3><p class="pillar-desc">Desarrollar paneles de control a medida, micro-aplicaciones internas, flujos de agentes y productos asistidos por IA.</p></div></article></div></section>
 
     <!-- 2 Main Tracks -->
-    <section class="routes-section" aria-label="Rutas formativas y de implementación">
-      <div class="routes-grid">
-        <!-- Track 1: Empresas -->
-        <div class="route-card highlight">
-          <div>
-            <div class="eyebrow">PARA EMPRESAS & EQUIPOS</div>
-            <h2 class="route-title">BEE SMART Empresas</h2>
-            <p class="route-desc">
-              Transformamos la operación de tu negocio mediante arquitectura ad hoc, compuertas de supervisión y formación del responsable interno.
-            </p>
-            <ul class="route-feature-list">
-              <li>Diagnóstico operativo y levantamiento de flujos</li>
-              <li>Orquestador Modular con supervisión humana</li>
-              <li>Integración a sistemas de gestión existentes</li>
-              <li>Acompañamiento directivo continuo</li>
-            </ul>
-          </div>
-          <a href="/propuesta-v4/empresas/" class="btn btn-gold">Conoce la propuesta para empresas →</a>
-        </div>
-
-        <!-- Track 2: IA para Todos -->
-        <div class="route-card">
-          <div>
-            <div class="eyebrow eyebrow-cyan">CURSO FORMATIVO INTENSIVO</div>
-            <h2 class="route-title">IA para Todos</h2>
-            <p class="route-desc">
-              Aprende a dirigir herramientas y modelos de inteligencia artificial desde cero en una sesión ejecutiva de 3 horas en vivo con Humberto Bouché.
-            </p>
-            <ul class="route-feature-list">
-              <li>Modalidad online o presencial en Ciudad de Panamá</li>
-              <li>Modelos de lenguaje, visión, agentes y automatización</li>
-              <li>Ejemplos prácticos aplicados a tu día a día</li>
-              <li>Sesiones reducidas con resolución de dudas</li>
-            </ul>
-          </div>
-          <a href="/propuesta-v4/ai-para-todos/" class="btn btn-glass">Ver temario y fechas →</a>
-        </div>
-      </div>
-    </section>
+    <section class="routes-section" aria-label="Rutas formativas y de implementación"><div class="routes-grid"><article class="route-card highlight"><div class="route-media-stage"><img src="/images/ingredienta-session-1280.webp" srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w, /images/ingredienta-session-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 50vw" alt="Humberto Bouché dirigiendo una sesión de arquitectura de IA junto al equipo ejecutivo de Ingredienta en Panamá" width="1280" height="720" loading="lazy" decoding="async" class="route-stage-img" style="object-position:50% 38%"/><div class="route-stage-caption"><span class="route-caption-dot" aria-hidden="true"></span>Sesión real en comité · Ingredienta, Panamá</div><div class="route-media-pip"><img src="/images/home-business-path-v1-1280.webp" srcSet="/images/home-business-path-v1-640.webp 640w, /images/home-business-path-v1-1280.webp 1280w" sizes="160px" alt="Equipo operativo revisando flujos de logística e inventario con supervisión humana" width="1280" height="853" loading="lazy" decoding="async" class="route-pip-img"/></div></div><div class="route-card-body"><div><div class="eyebrow">PARA EMPRESAS &amp; EQUIPOS</div><h2 class="route-title">BEE SMART Empresas</h2><p class="route-desc">Transformamos la operación de tu negocio mediante arquitectura ad hoc, compuertas de supervisión y formación del responsable interno.</p><ul class="route-feature-list"><li>Diagnóstico operativo y levantamiento de flujos</li><li>Orquestador Modular con supervisión humana</li><li>Integración a sistemas de gestión existentes</li><li>Acompañamiento directivo continuo</li></ul></div><a href="/propuesta-v4/empresas/" class="btn btn-gold">Conoce la propuesta para empresas →</a></div></article><article class="route-card"><div class="route-media-stage"><img src="/images/capacidad-interna-session.webp" srcSet="/images/capacidad-interna-session-640.webp 640w, /images/capacidad-interna-session.webp 770w" sizes="(max-width: 980px) 100vw, 50vw" alt="Humberto Bouché facilitando una sesión práctica presencial de capacidad interna con profesionales en Panamá" width="770" height="1600" loading="lazy" decoding="async" class="route-stage-img" style="object-position:50% 47%"/><div class="route-stage-caption route-stage-caption--cyan"><span class="route-caption-dot route-caption-dot--cyan" aria-hidden="true"></span>Práctica en vivo · Humberto Bouché</div><div class="route-media-pip"><img src="/images/home-learning-path-v1-1280.webp" srcSet="/images/home-learning-path-v1-640.webp 640w, /images/home-learning-path-v1-1280.webp 1280w" sizes="160px" alt="Profesional aplicando modelos de lenguaje y agentes en su flujo de trabajo diario en Ciudad de Panamá" width="1280" height="853" loading="lazy" decoding="async" class="route-pip-img"/></div></div><div class="route-card-body"><div><div class="eyebrow eyebrow-cyan">CURSO FORMATIVO INTENSIVO</div><h2 class="route-title">IA para Todos</h2><p class="route-desc">Aprende a dirigir herramientas y modelos de inteligencia artificial desde cero en una sesión ejecutiva de 3 horas en vivo con Humberto Bouché.</p><ul class="route-feature-list"><li>Modalidad online o presencial en Ciudad de Panamá</li><li>Modelos de lenguaje, visión, agentes y automatización</li><li>Ejemplos prácticos aplicados a tu día a día</li><li>Sesiones reducidas con resolución de dudas</li></ul></div><a href="/propuesta-v4/ai-para-todos/" class="btn btn-glass">Ver temario y fechas →</a></div></article></div></section>
 
   </main>
 

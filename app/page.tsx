@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "./site-chrome";
 import { HeroVideoPlayer } from "./hero-video-player";
@@ -7,6 +8,120 @@ export const metadata: Metadata = {
   description: "Educación e implementación de inteligencia artificial para personas, profesionales y empresas en Panamá.",
   alternates: { canonical: "https://bee-smart.ai/" },
 };
+
+const CLIENT_LOGOS = [
+  {
+    name: "Ingredienta",
+    sector: "Alimentos & Operaciones",
+    src: "/images/client-ingredienta.png",
+    width: 255,
+    height: 65,
+    wellVariant: "well-taupe",
+  },
+  {
+    name: "Casa Mahana",
+    sector: "Hospitalidad",
+    src: "/images/client-casa-mahana.webp",
+    width: 204,
+    height: 192,
+    wellVariant: "well-light",
+  },
+  {
+    name: "Soluciones Express",
+    sector: "Servicios Corporativos",
+    src: "/images/client-soluciones-express.png",
+    width: 211,
+    height: 219,
+    wellVariant: "well-light",
+  },
+  {
+    name: "Mahana Tours",
+    sector: "Turismo Receptivo",
+    src: "/images/client-mahana-tours.png",
+    width: 148,
+    height: 148,
+    wellVariant: "well-charcoal",
+  },
+  {
+    name: "Clínica de la Piel López",
+    sector: "Salud & Dermatología",
+    src: "/images/client-clinica-piel-lopez-640.webp",
+    width: 640,
+    height: 213,
+    wellVariant: "well-light",
+  },
+  {
+    name: "Frutas Hoy Panamá",
+    sector: "Agroindustria & Distribución",
+    src: "/images/client-frutas-hoy-panama-640.webp",
+    width: 640,
+    height: 213,
+    wellVariant: "well-light",
+  },
+  {
+    name: "Abonos Industriales del Istmo",
+    sector: "Insumos & Industria",
+    src: "/images/client-abonos-industriales-istmo-640.webp",
+    width: 640,
+    height: 213,
+    wellVariant: "well-light",
+  },
+  {
+    name: "Grupo Martínez Acuacultura",
+    sector: "Acuacultura · Chame",
+    src: "/images/client-grupo-martinez-acuacultura-chame-640.webp",
+    width: 640,
+    height: 213,
+    wellVariant: "well-light",
+  },
+] as const;
+
+const PILLARS = [
+  {
+    num: "01 / ESTRATEGIA",
+    heading: "Aprender y organizar",
+    desc: "Investigar, resumir fuentes complejas, planificar proyectos y convertir flujos de datos en decisiones ejecutivas precisas.",
+    imgSrc: "/images/home-learning-path-v1-1280.webp",
+    imgSrcSet: "/images/home-learning-path-v1-640.webp 640w, /images/home-learning-path-v1-1280.webp 1280w",
+    imgAlt: "Ejecutivo en Ciudad de Panamá organizando estrategia e investigación en su computador portátil",
+    imgWidth: 1280,
+    imgHeight: 853,
+    focalPoint: "38% 24%",
+  },
+  {
+    num: "02 / PRODUCCIÓN",
+    heading: "Crear contenido",
+    desc: "Pasar de una idea a texto, imagen, voz, video y publicación multicanal manteniendo identidad de marca y tono editorial.",
+    imgSrc: "/images/home-content-v1-1003.webp",
+    imgSrcSet: "/images/home-content-v1-640.webp 640w, /images/home-content-v1-1003.webp 1003w",
+    imgAlt: "Estudio de producción multimedia con cámara profesional, micrófono, audífonos y guion gráfico",
+    imgWidth: 1003,
+    imgHeight: 1568,
+    focalPoint: "50% 38%",
+  },
+  {
+    num: "03 / CONTROL",
+    heading: "Automatizar trabajo",
+    desc: "Conectar herramientas existentes (ERP, CRM, correo, hojas) y ejecutar procesos repetitivos con reglas y validación humana.",
+    imgSrc: "/images/home-agents-v1-1122.webp",
+    imgSrcSet: "/images/home-agents-v1-640.webp 640w, /images/home-agents-v1-1122.webp 1122w",
+    imgAlt: "Criterio humano organizando módulos de flujo y compuertas de control junto a un portátil",
+    imgWidth: 1122,
+    imgHeight: 1402,
+    focalPoint: "52% 40%",
+  },
+  {
+    num: "04 / INGENIERÍA",
+    heading: "Construir soluciones",
+    desc: "Desarrollar paneles de control a medida, micro-aplicaciones internas, flujos de agentes y productos asistidos por IA.",
+    imgSrc: "/images/home-coding-v1-1122.webp",
+    imgSrcSet: "/images/home-coding-v1-640.webp 640w, /images/home-coding-v1-1122.webp 1122w",
+    imgAlt: "Manos de ingeniero desarrollando código y soluciones asistidas por inteligencia artificial",
+    imgWidth: 1122,
+    imgHeight: 1402,
+    focalPoint: "50% 45%",
+  },
+] as const;
 
 export default function HomePage() {
   return (
@@ -42,26 +157,25 @@ export default function HomePage() {
       <section className="clients-section" aria-label="Empresas asesoradas">
         <div className="clients-label">EMPRESAS Y PROYECTOS QUE HAN CONFIADO EN NUESTRA VISIÓN</div>
         <div className="clients-grid">
-          <div className="client-badge">
-            INGREDIENTA
-            <small>Alimentos & Operaciones</small>
-          </div>
-          <div className="client-badge">
-            CASA MAHANA
-            <small>Hospitalidad</small>
-          </div>
-          <div className="client-badge">
-            SURF SHACK
-            <small>Turismo & Retail</small>
-          </div>
-          <div className="client-badge">
-            SOLUCIONES EXPRESS
-            <small>Servicios Corporativos</small>
-          </div>
-          <div className="client-badge">
-            MAHANA TOURS
-            <small>Turismo Receptivo</small>
-          </div>
+          {CLIENT_LOGOS.map((client) => (
+            <div key={client.name} className="client-badge">
+              <div className={`client-logo-well ${client.wellVariant}`}>
+                <img
+                  src={client.src}
+                  alt={`Logo de ${client.name}`}
+                  width={client.width}
+                  height={client.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="client-logo-img"
+                />
+              </div>
+              <div className="client-meta">
+                <span className="client-name">{client.name}</span>
+                <small>{client.sector}</small>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -76,37 +190,29 @@ export default function HomePage() {
         </div>
 
         <div className="pillars-grid">
-          <div className="pillar-card">
-            <div className="pillar-num">01 / ESTRATEGIA</div>
-            <h3 className="pillar-heading">Aprender y organizar</h3>
-            <p className="pillar-desc">
-              Investigar, resumir fuentes complejas, planificar proyectos y convertir flujos de datos en decisiones ejecutivas precisas.
-            </p>
-          </div>
-
-          <div className="pillar-card">
-            <div className="pillar-num">02 / PRODUCCIÓN</div>
-            <h3 className="pillar-heading">Crear contenido</h3>
-            <p className="pillar-desc">
-              Pasar de una idea a texto, imagen, voz, video y publicación multicanal manteniendo identidad de marca y tono editorial.
-            </p>
-          </div>
-
-          <div className="pillar-card">
-            <div className="pillar-num">03 / CONTROL</div>
-            <h3 className="pillar-heading">Automatizar trabajo</h3>
-            <p className="pillar-desc">
-              Conectar herramientas existentes (ERP, CRM, correo, hojas) y ejecutar procesos repetitivos con reglas y validación humana.
-            </p>
-          </div>
-
-          <div className="pillar-card">
-            <div className="pillar-num">04 / INGENIERÍA</div>
-            <h3 className="pillar-heading">Construir soluciones</h3>
-            <p className="pillar-desc">
-              Desarrollar paneles de control a medida, micro-aplicaciones internas, flujos de agentes y productos asistidos por IA.
-            </p>
-          </div>
+          {PILLARS.map((pillar) => (
+            <article key={pillar.num} className="pillar-card">
+              <div className="pillar-card-media" aria-hidden="true">
+                <img
+                  src={pillar.imgSrc}
+                  srcSet={pillar.imgSrcSet}
+                  sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 25vw"
+                  alt={pillar.imgAlt}
+                  width={pillar.imgWidth}
+                  height={pillar.imgHeight}
+                  loading="lazy"
+                  decoding="async"
+                  className="pillar-card-img"
+                  style={{ objectPosition: pillar.focalPoint }}
+                />
+              </div>
+              <div className="pillar-card-body">
+                <div className="pillar-num">{pillar.num}</div>
+                <h3 className="pillar-heading">{pillar.heading}</h3>
+                <p className="pillar-desc">{pillar.desc}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -114,44 +220,112 @@ export default function HomePage() {
       <section className="routes-section" aria-label="Rutas formativas y de implementación">
         <div className="routes-grid">
           {/* Track 1: Empresas */}
-          <div className="route-card highlight">
-            <div>
-              <div className="eyebrow">PARA EMPRESAS & EQUIPOS</div>
-              <h2 className="route-title">BEE SMART Empresas</h2>
-              <p className="route-desc">
-                Transformamos la operación de tu negocio mediante arquitectura ad hoc, compuertas de supervisión y formación del responsable interno.
-              </p>
-              <ul className="route-feature-list">
-                <li>Diagnóstico operativo y levantamiento de flujos</li>
-                <li>Orquestador Modular con supervisión humana</li>
-                <li>Integración a sistemas de gestión existentes</li>
-                <li>Acompañamiento directivo continuo</li>
-              </ul>
+          <article className="route-card highlight">
+            <div className="route-media-stage">
+              <img
+                src="/images/ingredienta-session-1280.webp"
+                srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w, /images/ingredienta-session-1600.webp 1600w"
+                sizes="(max-width: 980px) 100vw, 50vw"
+                alt="Humberto Bouché dirigiendo una sesión de arquitectura de IA junto al equipo ejecutivo de Ingredienta en Panamá"
+                width={1280}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="route-stage-img"
+                style={{ objectPosition: "50% 38%" }}
+              />
+              <div className="route-stage-caption">
+                <span className="route-caption-dot" aria-hidden="true" />
+                Sesión real en comité · Ingredienta, Panamá
+              </div>
+              <div className="route-media-pip">
+                <img
+                  src="/images/home-business-path-v1-1280.webp"
+                  srcSet="/images/home-business-path-v1-640.webp 640w, /images/home-business-path-v1-1280.webp 1280w"
+                  sizes="160px"
+                  alt="Equipo operativo revisando flujos de logística e inventario con supervisión humana"
+                  width={1280}
+                  height={853}
+                  loading="lazy"
+                  decoding="async"
+                  className="route-pip-img"
+                />
+              </div>
             </div>
-            <a href="/empresas/" className="btn btn-gold">
-              Conoce la propuesta para empresas →
-            </a>
-          </div>
+
+            <div className="route-card-body">
+              <div>
+                <div className="eyebrow">PARA EMPRESAS & EQUIPOS</div>
+                <h2 className="route-title">BEE SMART Empresas</h2>
+                <p className="route-desc">
+                  Transformamos la operación de tu negocio mediante arquitectura ad hoc, compuertas de supervisión y formación del responsable interno.
+                </p>
+                <ul className="route-feature-list">
+                  <li>Diagnóstico operativo y levantamiento de flujos</li>
+                  <li>Orquestador Modular con supervisión humana</li>
+                  <li>Integración a sistemas de gestión existentes</li>
+                  <li>Acompañamiento directivo continuo</li>
+                </ul>
+              </div>
+              <a href="/empresas/" className="btn btn-gold">
+                Conoce la propuesta para empresas →
+              </a>
+            </div>
+          </article>
 
           {/* Track 2: IA para Todos */}
-          <div className="route-card">
-            <div>
-              <div className="eyebrow eyebrow-cyan">CURSO FORMATIVO INTENSIVO</div>
-              <h2 className="route-title">IA para Todos</h2>
-              <p className="route-desc">
-                Aprende a dirigir herramientas y modelos de inteligencia artificial desde cero en una sesión ejecutiva de 3 horas en vivo con Humberto Bouché.
-              </p>
-              <ul className="route-feature-list">
-                <li>Modalidad online o presencial en Ciudad de Panamá</li>
-                <li>Modelos de lenguaje, visión, agentes y automatización</li>
-                <li>Ejemplos prácticos aplicados a tu día a día</li>
-                <li>Sesiones reducidas con resolución de dudas</li>
-              </ul>
+          <article className="route-card">
+            <div className="route-media-stage">
+              <img
+                src="/images/capacidad-interna-session.webp"
+                srcSet="/images/capacidad-interna-session-640.webp 640w, /images/capacidad-interna-session.webp 770w"
+                sizes="(max-width: 980px) 100vw, 50vw"
+                alt="Humberto Bouché facilitando una sesión práctica presencial de capacidad interna con profesionales en Panamá"
+                width={770}
+                height={1600}
+                loading="lazy"
+                decoding="async"
+                className="route-stage-img"
+                style={{ objectPosition: "50% 47%" }}
+              />
+              <div className="route-stage-caption route-stage-caption--cyan">
+                <span className="route-caption-dot route-caption-dot--cyan" aria-hidden="true" />
+                Práctica en vivo · Humberto Bouché
+              </div>
+              <div className="route-media-pip">
+                <img
+                  src="/images/home-learning-path-v1-1280.webp"
+                  srcSet="/images/home-learning-path-v1-640.webp 640w, /images/home-learning-path-v1-1280.webp 1280w"
+                  sizes="160px"
+                  alt="Profesional aplicando modelos de lenguaje y agentes en su flujo de trabajo diario en Ciudad de Panamá"
+                  width={1280}
+                  height={853}
+                  loading="lazy"
+                  decoding="async"
+                  className="route-pip-img"
+                />
+              </div>
             </div>
-            <a href="/ai-para-todos/" className="btn btn-glass">
-              Ver temario y fechas →
-            </a>
-          </div>
+
+            <div className="route-card-body">
+              <div>
+                <div className="eyebrow eyebrow-cyan">CURSO FORMATIVO INTENSIVO</div>
+                <h2 className="route-title">IA para Todos</h2>
+                <p className="route-desc">
+                  Aprende a dirigir herramientas y modelos de inteligencia artificial desde cero en una sesión ejecutiva de 3 horas en vivo con Humberto Bouché.
+                </p>
+                <ul className="route-feature-list">
+                  <li>Modalidad online o presencial en Ciudad de Panamá</li>
+                  <li>Modelos de lenguaje, visión, agentes y automatización</li>
+                  <li>Ejemplos prácticos aplicados a tu día a día</li>
+                  <li>Sesiones reducidas con resolución de dudas</li>
+                </ul>
+              </div>
+              <a href="/ai-para-todos/" className="btn btn-glass">
+                Ver temario y fechas →
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 

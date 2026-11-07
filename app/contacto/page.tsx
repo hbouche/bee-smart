@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "../site-chrome";
 import { businessFormUrl, registrationFormUrl } from "../site-data";
@@ -66,12 +67,20 @@ export default function ContactoPage() {
 
       {/* Profile Section */}
       <section className="profile-card" aria-label="Perfil del director">
-        <div className="profile-avatar">
-          <span style={{ fontSize: "54px", fontWeight: 900, color: "var(--gold-champagne)" }}>HB</span>
-          <span style={{ fontSize: "10px", fontWeight: 800, color: "var(--cyan-bright)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-            PANAMÁ
-          </span>
-        </div>
+        <figure className="profile-avatar profile-portrait-frame">
+          <img
+            src="/images/humberto-bouche-contact-1280.webp"
+            srcSet="/images/humberto-bouche-contact-640.webp 640w, /images/humberto-bouche-contact-1280.webp 1280w, /images/humberto-bouche-contact-1600.webp 1600w"
+            sizes="(max-width: 980px) 280px, 320px"
+            alt="Humberto Bouché liderando una sesión de consultoría ejecutiva en Ciudad de Panamá"
+            loading="lazy"
+            className="profile-portrait-img"
+          />
+          <figcaption className="profile-portrait-badge">
+            <span>HUMBERTO BOUCHÉ</span>
+            <small>PANAMÁ</small>
+          </figcaption>
+        </figure>
         <div>
           <div className="eyebrow eyebrow-cyan" style={{ marginBottom: "8px" }}>DIRECCIÓN EJECUTIVA</div>
           <h2 style={{ fontSize: "28px", fontWeight: 900, color: "var(--text-pure)", marginBottom: "4px" }}>
@@ -80,14 +89,14 @@ export default function ContactoPage() {
           <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--cyan-bright)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "14px" }}>
             Estrategia e Implementación de Inteligencia Artificial
           </span>
-          <p style={{ fontSize: "14.5px", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: "18px" }}>
+          <p style={{ fontSize: "14.5px", color: "var(--text-high)", lineHeight: 1.6, marginBottom: "18px" }}>
             Ingeniero y consultor enfocado en transformar procesos empresariales en flujos ágiles y supervisados. Todas las solicitudes son evaluadas personalmente antes de agendar.
           </p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <a href="/agenda/" className="btn btn-gold" style={{ fontSize: "13px", padding: "8px 16px" }}>
+            <a href="/agenda/" className="btn btn-gold" style={{ fontSize: "13px", padding: "9px 18px" }}>
               Agendar 30 min
             </a>
-            <a href="https://wa.me/50764301378" target="_blank" rel="noopener noreferrer" className="btn btn-glass" style={{ fontSize: "13px", padding: "8px 16px" }}>
+            <a href="https://wa.me/50764301378" target="_blank" rel="noopener noreferrer" className="btn btn-glass" style={{ fontSize: "13px", padding: "9px 18px" }}>
               Escribir a WhatsApp
             </a>
           </div>

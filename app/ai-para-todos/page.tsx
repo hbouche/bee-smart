@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "../site-chrome";
 import { registrationFormUrl } from "../site-data";
@@ -37,28 +38,38 @@ export default function AiParaTodosPage() {
         </div>
 
         <div>
-          <div className="card-glass" style={{ padding: "30px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-              <span style={{ fontSize: "11px", fontWeight: 800, color: "var(--gold-champagne)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                Modalidad Flexible
-              </span>
-              <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--cyan-bright)" }}>
-                Panamá / Online
-              </span>
+          <div className="card-glass hero-session-card">
+            <div className="hero-session-media">
+              <img
+                src="/images/ai-todos-programa-taller-v1-1280.webp"
+                srcSet="/images/ai-todos-programa-taller-v1-640.webp 640w, /images/ai-todos-programa-taller-v1-1280.webp 1280w, /images/ai-todos-programa-taller-v1-1600.webp 1600w"
+                sizes="(max-width: 980px) 100vw, 480px"
+                alt="Participantes trabajando con laptops durante una sesión práctica de IA para Todos"
+                loading="eager"
+                className="hero-session-img"
+              />
+              <div className="hero-session-veil" aria-hidden="true" />
+              <div className="hero-session-badges">
+                <span className="session-pill-gold">Modalidad Flexible</span>
+                <span className="session-pill-cyan">Panamá / Online</span>
+              </div>
             </div>
-            <h3 style={{ fontSize: "20px", fontWeight: 800, color: "var(--text-pure)", marginBottom: "12px" }}>
-              Sesión en Vivo con Acompañamiento
-            </h3>
-            <p style={{ fontSize: "14px", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: "20px" }}>
-              Grupos reducidos para interactuar directamente, resolver casos de tu propia profesión y salir con herramientas configuradas.
-            </p>
-            <div style={{ background: "rgba(6, 17, 34, 0.7)", border: "1px solid var(--border-gold)", borderRadius: "var(--radius-sm)", padding: "12px 16px" }}>
-              <span style={{ fontSize: "11px", color: "var(--gold-champagne)", fontWeight: 800, display: "block", marginBottom: "2px" }}>
-                DISPONIBILIDAD:
-              </span>
-              <span style={{ fontSize: "13px", color: "var(--text-pure)", fontWeight: 700 }}>
-                Modalidad bajo demanda / Fechas por confirmar
-              </span>
+
+            <div className="hero-session-body">
+              <h3 style={{ fontSize: "20px", fontWeight: 800, color: "var(--text-pure)", marginBottom: "10px" }}>
+                Sesión en Vivo con Acompañamiento
+              </h3>
+              <p style={{ fontSize: "14px", color: "var(--text-high)", lineHeight: 1.6, marginBottom: "18px" }}>
+                Grupos reducidos para interactuar directamente, resolver casos de tu propia profesión y salir con herramientas configuradas.
+              </p>
+              <div style={{ background: "rgba(6, 17, 34, 0.82)", border: "1px solid var(--border-gold)", borderRadius: "var(--radius-sm)", padding: "12px 16px" }}>
+                <span style={{ fontSize: "11px", color: "var(--gold-champagne)", fontWeight: 800, display: "block", marginBottom: "2px" }}>
+                  DISPONIBILIDAD:
+                </span>
+                <span style={{ fontSize: "13px", color: "var(--text-pure)", fontWeight: 700 }}>
+                  Modalidad bajo demanda / Fechas por confirmar
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -89,10 +100,17 @@ export default function AiParaTodosPage() {
 
       {/* Instructor Section */}
       <section className="instructor-card" aria-label="Instructor">
-        <div className="instructor-avatar">
-          <div className="instructor-initials">HB</div>
-          <span className="instructor-tag">Instructor Principal</span>
-        </div>
+        <figure className="instructor-avatar instructor-portrait-frame">
+          <img
+            src="/images/humberto-bouche-ai-para-todos-1280.webp"
+            srcSet="/images/humberto-bouche-ai-para-todos-640.webp 640w, /images/humberto-bouche-ai-para-todos-1280.webp 1280w, /images/humberto-bouche-ai-para-todos-1600.webp 1600w"
+            sizes="(max-width: 980px) 280px, 320px"
+            alt="Humberto Bouché impartiendo el taller presencial IA para Todos en Panamá"
+            loading="lazy"
+            className="instructor-portrait-img"
+          />
+          <figcaption className="instructor-tag">Instructor Principal · En Vivo</figcaption>
+        </figure>
         <div>
           <div className="eyebrow eyebrow-cyan" style={{ marginBottom: "10px" }}>FACILITADOR DEL CURSO</div>
           <h2 style={{ fontSize: "28px", fontWeight: 900, color: "var(--text-pure)", marginBottom: "6px" }}>
@@ -101,10 +119,10 @@ export default function AiParaTodosPage() {
           <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--cyan-bright)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "16px" }}>
             Consultor de Estrategia e Implementación de IA en Panamá
           </span>
-          <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.65, marginBottom: "16px" }}>
+          <p style={{ fontSize: "15px", color: "var(--text-high)", lineHeight: 1.65, marginBottom: "18px" }}>
             Ayuda a empresas y ejecutivos a integrar herramientas de inteligencia artificial en sus operaciones diarias. Enfoque aplicado a productividad real, sin tecnicismos abstractos.
           </p>
-          <a href="https://wa.me/50764301378" target="_blank" rel="noopener noreferrer" className="btn btn-glass" style={{ fontSize: "13px", padding: "8px 16px" }}>
+          <a href="https://wa.me/50764301378" target="_blank" rel="noopener noreferrer" className="btn btn-glass" style={{ fontSize: "13px", padding: "9px 18px" }}>
             Escribir a Humberto por WhatsApp →
           </a>
         </div>
@@ -190,16 +208,35 @@ export default function AiParaTodosPage() {
             </div>
           </div>
 
-          <div className="module-card">
-            <div>
+          <div className="module-card module-card-visual">
+            <img
+              src="/images/ai-todos-demostracion-v1-1280.webp"
+              srcSet="/images/ai-todos-demostracion-v1-640.webp 640w, /images/ai-todos-demostracion-v1-1280.webp 1280w"
+              sizes="(max-width: 980px) 100vw, 400px"
+              alt="Demostración práctica de análisis y creación asistida por IA en laptop"
+              loading="lazy"
+              className="card-bg-photo"
+            />
+            <div className="card-bg-veil" aria-hidden="true" />
+            <div className="card-visual-content">
               <div className="module-num">MÓDULO 05</div>
               <h3>Qué puedes crear: texto, imagen, voz y video</h3>
               <p>Demostración práctica de generación multimedia: documentos analíticos, creativos gráficos, clonación de voz y videos asistidos.</p>
             </div>
           </div>
 
-          <div className="module-card">
-            <div>
+          <div className="module-card module-card-visual">
+            <img
+              src="/images/ai-todos-programa-taller-v1-1280.webp"
+              srcSet="/images/ai-todos-programa-taller-v1-640.webp 640w, /images/ai-todos-programa-taller-v1-1280.webp 1280w"
+              sizes="(max-width: 980px) 100vw, 400px"
+              alt="Equipo profesional construyendo un flujo de trabajo integral durante el taller"
+              loading="lazy"
+              className="card-bg-photo"
+              style={{ objectPosition: "78% center" }}
+            />
+            <div className="card-bg-veil" aria-hidden="true" />
+            <div className="card-visual-content">
               <div className="module-num">MÓDULO 06</div>
               <h3>Del caso al resultado: flujo de trabajo integral</h3>
               <p>Construcción en vivo de un proceso completo: desde la ingesta de un problema real hasta el entregable final listo para presentar.</p>
@@ -228,14 +265,34 @@ export default function AiParaTodosPage() {
                 Modelos Fundacionales
               </h3>
             </div>
-            <p style={{ fontSize: "13.5px", color: "var(--text-muted)", lineHeight: 1.5 }}>
+            <p style={{ fontSize: "13.5px", color: "var(--text-high)", lineHeight: 1.5 }}>
               Redacción, análisis de contratos, síntesis de informes y generación de código.
             </p>
             <div className="tool-pills-wrap">
-              <span className="tool-pill">ChatGPT (GPT-4o)</span>
-              <span className="tool-pill">Claude 3.5 Sonnet</span>
-              <span className="tool-pill">Google Gemini</span>
-              <span className="tool-pill">DeepSeek</span>
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo">
+                  <img src="/brands/openai.png" alt="Logo de OpenAI" loading="lazy" />
+                </span>
+                ChatGPT (GPT-4o)
+              </span>
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo">
+                  <img src="/brands/anthropic.png" alt="Logo de Anthropic Claude" loading="lazy" />
+                </span>
+                Claude 3.5 Sonnet
+              </span>
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo">
+                  <img src="/brands/google.png" alt="Logo de Google Gemini" loading="lazy" />
+                </span>
+                Google Gemini
+              </span>
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo">
+                  <img src="/brands/deepseek.png" alt="Logo de DeepSeek" loading="lazy" />
+                </span>
+                DeepSeek
+              </span>
             </div>
           </div>
 
@@ -248,12 +305,17 @@ export default function AiParaTodosPage() {
                 Imagen, Voz y Video
               </h3>
             </div>
-            <p style={{ fontSize: "13.5px", color: "var(--text-muted)", lineHeight: 1.5 }}>
+            <p style={{ fontSize: "13.5px", color: "var(--text-high)", lineHeight: 1.5 }}>
               Creación de activos visuales, locuciones corporativas y prototipos audiovisuales.
             </p>
             <div className="tool-pills-wrap">
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo tool-pill-logo-light">
+                  <img src="/brands/elevenlabs.svg" alt="Logo de ElevenLabs" loading="lazy" />
+                </span>
+                ElevenLabs
+              </span>
               <span className="tool-pill">Midjourney</span>
-              <span className="tool-pill">ElevenLabs</span>
               <span className="tool-pill">Runway Gen-3</span>
               <span className="tool-pill">Kling AI</span>
             </div>
@@ -262,19 +324,30 @@ export default function AiParaTodosPage() {
           <div className="tool-group-card">
             <div className="tool-group-head">
               <span style={{ fontSize: "11px", fontWeight: 800, color: "var(--gold-champagne)", background: "rgba(245,208,97,0.12)", padding: "4px 10px", borderRadius: "6px" }}>
-                03. BÚSQUEDA
+                03. BÚSQUEDA & PESOS ABIERTOS
               </span>
               <h3 style={{ fontSize: "19px", fontWeight: 800, color: "var(--text-pure)" }}>
                 Investigación y Síntesis
               </h3>
             </div>
-            <p style={{ fontSize: "13.5px", color: "var(--text-muted)", lineHeight: 1.5 }}>
-              Exploración de fuentes bibliográficas, competidores y tendencias con citas verificadas.
+            <p style={{ fontSize: "13.5px", color: "var(--text-high)", lineHeight: 1.5 }}>
+              Exploración de fuentes bibliográficas, modelos abiertos y síntesis documental con citas verificadas.
             </p>
             <div className="tool-pills-wrap">
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo">
+                  <img src="/brands/google.png" alt="Logo de Google NotebookLM" loading="lazy" />
+                </span>
+                NotebookLM
+              </span>
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo">
+                  <img src="/brands/meta.png" alt="Logo de Meta Llama" loading="lazy" />
+                </span>
+                Meta AI (Llama)
+              </span>
               <span className="tool-pill">Perplexity Pro</span>
               <span className="tool-pill">Genspark</span>
-              <span className="tool-pill">NotebookLM</span>
             </div>
           </div>
 
@@ -287,13 +360,24 @@ export default function AiParaTodosPage() {
                 Agentes y Conectores
               </h3>
             </div>
-            <p style={{ fontSize: "13.5px", color: "var(--text-muted)", lineHeight: 1.5 }}>
-              Flujos autónomos entre correo, hojas de cálculo, mensajería y bases de datos.
+            <p style={{ fontSize: "13.5px", color: "var(--text-high)", lineHeight: 1.5 }}>
+              Flujos autónomos entre correo, hojas de cálculo, mensajería y modelos especializados de agentes.
             </p>
             <div className="tool-pills-wrap">
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo">
+                  <img src="/brands/anthropic.png" alt="Logo de Anthropic Claude Projects" loading="lazy" />
+                </span>
+                Claude Projects
+              </span>
+              <span className="tool-pill tool-pill-brand">
+                <span className="tool-pill-logo">
+                  <img src="/brands/hermes-400.webp" alt="Logo de Nous Hermes Agent" loading="lazy" />
+                </span>
+                Nous Hermes
+              </span>
               <span className="tool-pill">Make.com</span>
               <span className="tool-pill">n8n</span>
-              <span className="tool-pill">Claude Projects</span>
             </div>
           </div>
         </div>
