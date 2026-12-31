@@ -4,7 +4,7 @@ import { bookingEmbedUrl, bookingUrl } from "../site-data";
 
 export const metadata: Metadata = {
   title: "Agenda una llamada de diagnóstico | BEE SMART",
-  description: "Reserva 30 minutos por Google Meet con Humberto Bouché para diagnosticar el reto operativo de tu empresa y explorar soluciones con IA.",
+  description: "Reserva 30 minutos por Google Meet para ver qué tarea de tu empresa puede mejorar con IA.",
   alternates: { canonical: "https://bee-smart.ai/agenda/" },
 };
 
@@ -16,12 +16,12 @@ export default function AgendaPage() {
       {/* Hero Agenda */}
       <section className="booking-intro">
         <div>
-          <div className="eyebrow">EMPRESAS & PROFESIONALES · PRIMERA CONVERSACIÓN</div>
+          <div className="eyebrow">PRIMERA CONVERSACIÓN</div>
           <h1 className="booking-headline">
             Agenda una llamada de diagnóstico BEE SMART
           </h1>
           <p className="booking-subhead">
-            Reserva 30 minutos con Humberto Bouché para ordenar el reto operativo de tu empresa, identificar oportunidades prioritarias y definir un siguiente paso realista.
+            Cuéntanos qué tarea le quita más horas a tu equipo. En 30 minutos vemos si la IA puede ayudar y cuál sería el primer paso.
           </p>
         </div>
 
@@ -35,10 +35,6 @@ export default function AgendaPage() {
             <span className="spec-lbl">Videollamada</span>
           </div>
           <div className="spec-card">
-            <span className="spec-val">LUN–VIE</span>
-            <span className="spec-lbl">Referencia histórica · Por confirmar</span>
-          </div>
-          <div className="spec-card">
             <span className="spec-val">UTC−5</span>
             <span className="spec-lbl">Hora oficial de Panamá</span>
           </div>
@@ -50,14 +46,14 @@ export default function AgendaPage() {
         <div className="calendar-head">
           <div>
             <h2 style={{ fontSize: "22px", fontWeight: 800, color: "var(--text-pure)", marginBottom: "4px" }}>
-              Agenda Oficial de Citas
+              Escoge día y hora
             </h2>
             <p style={{ fontSize: "13.5px", color: "var(--text-muted)" }}>
-              Selecciona día y hora directamente en el calendario oficial de Humberto Bouché.
+              La llamada es por Google Meet.
             </p>
           </div>
           <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--cyan-bright)", background: "rgba(0,229,255,0.12)", padding: "5px 12px", borderRadius: "20px", border: "1px solid rgba(0,229,255,0.25)" }}>
-            Zona Horaria: América/Panamá (UTC-5)
+            Hora de Panamá
           </span>
         </div>
 
@@ -71,7 +67,7 @@ export default function AgendaPage() {
 
         <div style={{ textAlign: "center", paddingTop: "14px" }}>
           <p style={{ fontSize: "13px", color: "var(--text-dim)", marginBottom: "14px" }}>
-            ¿Prefieres abrir la agenda directamente en una ventana independiente?
+            ¿No ves los horarios? Ábrelos aparte:
           </p>
           <a
             href={bookingUrl}
@@ -81,7 +77,7 @@ export default function AgendaPage() {
             className="btn btn-gold"
             style={{ fontSize: "14px", padding: "12px 24px" }}
           >
-            Abrir calendario oficial en Google Calendar (calendar.app.google/tuj9wB9Ka2h1kbLE9) ↗
+            Abrir el calendario ↗
           </a>
         </div>
       </section>
@@ -93,7 +89,7 @@ export default function AgendaPage() {
           Aprovecha al máximo tus 30 minutos
         </h3>
         <p style={{ fontSize: "14px", color: "var(--text-muted)", lineHeight: 1.6, margin: 0 }}>
-          No necesitas preparar presentaciones ni diapositivas. Basta con tener claro el proceso de tu empresa que actualmente consume más horas manuales o genera más retrasos administrativos.
+          No prepares nada. Solo piensa en la tarea que más tiempo le quita a tu empresa.
         </p>
       </section>
 

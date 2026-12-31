@@ -84,7 +84,7 @@ export function EmpresasCanvas() {
         ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
         ctx.font = "600 10px -apple-system, sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(pulseState ? "VALIDADO POR SUPERVISOR" : "REVISIÓN PENDIENTE", cx - 50, top + 69);
+        ctx.fillText(pulseState ? "APROBADO" : "REVISIÓN PENDIENTE", cx - 50, top + 69);
       }
 
       ctx.restore();
@@ -154,7 +154,7 @@ export function EmpresasCanvas() {
       const bH = 80;
 
       // Block 1: Ingesta
-      drawAxonBlock(w * 0.2, bY, bW, bH, 50, "#0E2A54", "01. INGESTA", "Datos & Documentos", false);
+      drawAxonBlock(w * 0.2, bY, bW, bH, 50, "#0E2A54", "01. ENTRA", "La información", false);
 
       // Block 2: Compuerta Humana
       const gateActive = isStatic ? true : Math.sin(t * 2) > 0;
@@ -165,14 +165,14 @@ export function EmpresasCanvas() {
         bH + 10,
         60,
         "#173B6E",
-        "02. COMPUERTA",
-        "Supervisión Humana",
+        "02. SE REVISA",
+        "Una persona aprueba",
         true,
         gateActive
       );
 
       // Block 3: Despacho
-      drawAxonBlock(w * 0.8, bY, bW, bH, 50, "#0E2A54", "03. DESPACHO", "Sistemas de Ejemplo", false);
+      drawAxonBlock(w * 0.8, bY, bW, bH, 50, "#0E2A54", "03. SALE", "A tus sistemas", false);
 
       // Flujos
       drawDataFlow(w * 0.2 + bW * 0.5, bY, w * 0.5 - Math.min(180, w * 0.32) * 0.5, bY - 15, t, "#00E5FF", isStatic);
@@ -192,10 +192,10 @@ export function EmpresasCanvas() {
       if (reducedMotionQuery.matches) {
         stopLoop();
         drawAnatomy(0.5, true);
-        if (statusRef.current) statusRef.current.textContent = "Modo Estático (Movimiento Reducido Detectado)";
+        if (statusRef.current) statusRef.current.textContent = "La IA prepara, tu equipo aprueba";
         return;
       }
-      if (statusRef.current) statusRef.current.textContent = "Supervisión Humana Conceptual";
+      if (statusRef.current) statusRef.current.textContent = "La IA prepara, tu equipo aprueba";
       if (!isIntersecting) {
         stopLoop();
         return;
@@ -218,7 +218,7 @@ export function EmpresasCanvas() {
       if (reducedMotionQuery.matches) {
         stopLoop();
         drawAnatomy(0.5, true);
-        if (statusRef.current) statusRef.current.textContent = "Modo Estático (Movimiento Reducido Detectado)";
+        if (statusRef.current) statusRef.current.textContent = "La IA prepara, tu equipo aprueba";
       } else {
         startLoop();
       }
@@ -267,16 +267,16 @@ export function EmpresasCanvas() {
   return (
     <div className="anatomy-canvas-container">
       <div className="canvas-hud">
-        <span className="canvas-hud-title">Diagrama Conceptual del Flujo de Datos</span>
+        <span className="canvas-hud-title">Ejemplo del recorrido</span>
         <span ref={statusRef} id="canvasStatusText" style={{ color: "var(--cyan-bright)" }}>
-          Supervisión Humana Conceptual
+          La IA prepara, tu equipo aprueba
         </span>
       </div>
       <canvas
         ref={canvasRef}
         id="anatomyCanvas"
         role="img"
-        aria-label="Diagrama axonométrico conceptual del flujo de trabajo con compuerta de supervisión humana"
+        aria-label="Diagrama: entra la información, una persona aprueba y sale a tus sistemas"
         style={{ width: "100%", height: "420px", display: "block" }}
       />
     </div>

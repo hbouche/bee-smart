@@ -1,11 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "./site-chrome";
-import { HeroVideoPlayer } from "./hero-video-player";
 
 export const metadata: Metadata = {
-  title: "BEE SMART | Inteligencia Artificial para Todos",
-  description: "Educación e implementación de inteligencia artificial para personas, profesionales y empresas en Panamá.",
+  title: "BEE SMART | Transformamos empresas con inteligencia artificial",
+  description: "Ayudamos a las empresas a mejorar su trabajo diario con IA y formamos a sus equipos con cursos personalizados. Desde Panamá.",
   alternates: { canonical: "https://bee-smart.ai/" },
 };
 
@@ -78,9 +77,9 @@ const CLIENT_LOGOS = [
 
 const PILLARS = [
   {
-    num: "01 / ESTRATEGIA",
+    num: "01",
     heading: "Aprender y organizar",
-    desc: "Investigar, resumir fuentes complejas, planificar proyectos y convertir flujos de datos en decisiones ejecutivas precisas.",
+    desc: "Resumir documentos largos, preparar reuniones y encontrar rápido la información de la empresa.",
     imgSrc: "/images/home-learning-path-v1-1280.webp",
     imgSrcSet: "/images/home-learning-path-v1-640.webp 640w, /images/home-learning-path-v1-1280.webp 1280w",
     imgAlt: "Ejecutivo en Ciudad de Panamá organizando estrategia e investigación en su computador portátil",
@@ -89,9 +88,9 @@ const PILLARS = [
     focalPoint: "38% 24%",
   },
   {
-    num: "02 / PRODUCCIÓN",
+    num: "02",
     heading: "Crear contenido",
-    desc: "Pasar de una idea a texto, imagen, voz, video y publicación multicanal manteniendo identidad de marca y tono editorial.",
+    desc: "Textos, imágenes y videos para tu marca, con tu estilo y tu aprobación.",
     imgSrc: "/images/home-content-v1-1003.webp",
     imgSrcSet: "/images/home-content-v1-640.webp 640w, /images/home-content-v1-1003.webp 1003w",
     imgAlt: "Estudio de producción multimedia con cámara profesional, micrófono, audífonos y guion gráfico",
@@ -100,9 +99,9 @@ const PILLARS = [
     focalPoint: "50% 38%",
   },
   {
-    num: "03 / CONTROL",
+    num: "03",
     heading: "Automatizar trabajo",
-    desc: "Conectar herramientas existentes (ERP, CRM, correo, hojas) y ejecutar procesos repetitivos con reglas y validación humana.",
+    desc: "Cotizaciones, facturas, inventario y correos, conectados a lo que ya usas. Tu gente aprueba.",
     imgSrc: "/images/home-agents-v1-1122.webp",
     imgSrcSet: "/images/home-agents-v1-640.webp 640w, /images/home-agents-v1-1122.webp 1122w",
     imgAlt: "Criterio humano organizando módulos de flujo y compuertas de control junto a un portátil",
@@ -111,9 +110,9 @@ const PILLARS = [
     focalPoint: "52% 40%",
   },
   {
-    num: "04 / INGENIERÍA",
+    num: "04",
     heading: "Construir soluciones",
-    desc: "Desarrollar paneles de control a medida, micro-aplicaciones internas, flujos de agentes y productos asistidos por IA.",
+    desc: "Tableros y herramientas internas hechas para la forma en que trabaja tu empresa.",
     imgSrc: "/images/home-coding-v1-1122.webp",
     imgSrcSet: "/images/home-coding-v1-640.webp 640w, /images/home-coding-v1-1122.webp 1122w",
     imgAlt: "Manos de ingeniero desarrollando código y soluciones asistidas por inteligencia artificial",
@@ -131,31 +130,42 @@ export default function HomePage() {
       {/* Home Hero */}
       <section className="home-hero">
         <div className="hero-left">
-          <div className="eyebrow">CAPACITACIÓN & IMPLEMENTACIÓN EN PANAMÁ</div>
+          <div className="eyebrow">DESDE PANAMÁ · TRABAJO INTERNACIONAL</div>
           <h1 className="hero-title">
-            Inteligencia artificial aplicada, <em>con criterio humano.</em>
+            Transformamos empresas con IA, <em>una tarea a la vez.</em>
           </h1>
           <p className="hero-desc">
-            Aprende a dirigir modelos y agentes o construye capacidad técnica interna en tu empresa. Formación ejecutiva e implementación a la medida de tu operación.
+            Buscamos lo que hoy le quita horas a tu equipo, lo resolvemos con inteligencia artificial y enseñamos a tu gente a manejarlo.
           </p>
           <div className="hero-buttons">
-            <a href="/empresas/" className="btn btn-gold">
-              Explorar Empresas →
+            <a href="/agenda/" className="btn btn-gold">
+              Hablemos de tu empresa →
             </a>
-            <a href="/ai-para-todos/" className="btn btn-glass">
-              Curso IA para Todos ↗
+            <a href="/empresas/" className="btn btn-glass">
+              Ver cómo trabajamos
             </a>
           </div>
         </div>
 
         <div className="hero-right">
-          <HeroVideoPlayer />
+          <figure className="hero-photo">
+            <img
+              src="/images/ingredienta-session-1280.webp"
+              srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w"
+              sizes="(max-width: 980px) 100vw, 50vw"
+              alt="Equipo de una empresa en una sesión de trabajo de BEE SMART, con el facilitador al fondo"
+              width={1280}
+              height={720}
+              loading="eager"
+              fetchPriority="high"
+            />
+          </figure>
         </div>
       </section>
 
       {/* Clients Bar */}
       <section className="clients-section" aria-label="Empresas asesoradas">
-        <div className="clients-label">EMPRESAS Y PROYECTOS QUE HAN CONFIADO EN NUESTRA VISIÓN</div>
+        <div className="clients-label">EMPRESAS QUE HAN CONFIADO EN BEE SMART</div>
         <div className="clients-grid">
           {CLIENT_LOGOS.map((client) => (
             <div key={client.name} className="client-badge">
@@ -182,10 +192,10 @@ export default function HomePage() {
       {/* 4 Capabilities */}
       <section className="pillars-section" aria-label="Capacidades centrales">
         <div className="pillars-header">
-          <div className="eyebrow eyebrow-cyan">CAPACIDADES CENTRALES</div>
-          <h2 className="section-title">Lo que desbloqueamos en tu equipo</h2>
+          <div className="eyebrow eyebrow-cyan">QUÉ HACEMOS</div>
+          <h2 className="section-title">En qué ayudamos a tu equipo</h2>
           <p className="section-subtitle" style={{ margin: "0 auto" }}>
-            Cuatro frentes de trabajo complementarios para transformar conocimiento disperso en ejecución sistemática.
+            Empezamos por una sola tarea. Cuando funciona, seguimos con la próxima.
           </p>
         </div>
 
@@ -226,7 +236,7 @@ export default function HomePage() {
                 src="/images/ingredienta-session-1280.webp"
                 srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w, /images/ingredienta-session-1600.webp 1600w"
                 sizes="(max-width: 980px) 100vw, 50vw"
-                alt="Humberto Bouché dirigiendo una sesión de arquitectura de IA junto al equipo ejecutivo de Ingredienta en Panamá"
+                alt="Equipo de Ingredienta en una sesión de trabajo de BEE SMART"
                 width={1280}
                 height={720}
                 loading="lazy"
@@ -236,7 +246,7 @@ export default function HomePage() {
               />
               <div className="route-stage-caption">
                 <span className="route-caption-dot" aria-hidden="true" />
-                Sesión real en comité · Ingredienta, Panamá
+                Sesión con el equipo de Ingredienta
               </div>
               <div className="route-media-pip">
                 <img
@@ -255,32 +265,32 @@ export default function HomePage() {
 
             <div className="route-card-body">
               <div>
-                <div className="eyebrow">PARA EMPRESAS & EQUIPOS</div>
-                <h2 className="route-title">BEE SMART Empresas</h2>
+                <div className="eyebrow">LO PRINCIPAL</div>
+                <h2 className="route-title">Transformar tu empresa</h2>
                 <p className="route-desc">
-                  Transformamos la operación de tu negocio mediante arquitectura ad hoc, compuertas de supervisión y formación del responsable interno.
+                  Nos sentamos con tu equipo, vemos cómo trabaja y ponemos la IA donde de verdad ahorra tiempo.
                 </p>
                 <ul className="route-feature-list">
-                  <li>Diagnóstico operativo y levantamiento de flujos</li>
-                  <li>Orquestador Modular con supervisión humana</li>
-                  <li>Integración a sistemas de gestión existentes</li>
-                  <li>Acompañamiento directivo continuo</li>
+                  <li>Revisamos cómo se hace el trabajo hoy</li>
+                  <li>Probamos con una tarea concreta</li>
+                  <li>Lo conectamos con tus sistemas</li>
+                  <li>Una persona de tu equipo queda a cargo</li>
                 </ul>
               </div>
               <a href="/empresas/" className="btn btn-gold">
-                Conoce la propuesta para empresas →
+                Ver cómo trabajamos →
               </a>
             </div>
           </article>
 
-          {/* Track 2: IA para Todos */}
+          {/* Track 2: Cursos personalizados */}
           <article className="route-card">
             <div className="route-media-stage">
               <img
                 src="/images/capacidad-interna-session.webp"
                 srcSet="/images/capacidad-interna-session-640.webp 640w, /images/capacidad-interna-session.webp 770w"
                 sizes="(max-width: 980px) 100vw, 50vw"
-                alt="Humberto Bouché facilitando una sesión práctica presencial de capacidad interna con profesionales en Panamá"
+                alt="Equipo directivo en una sesión práctica de BEE SMART, con el facilitador al fondo"
                 width={770}
                 height={1600}
                 loading="lazy"
@@ -290,7 +300,7 @@ export default function HomePage() {
               />
               <div className="route-stage-caption route-stage-caption--cyan">
                 <span className="route-caption-dot route-caption-dot--cyan" aria-hidden="true" />
-                Práctica en vivo · Humberto Bouché
+                Práctica en vivo
               </div>
               <div className="route-media-pip">
                 <img
@@ -309,46 +319,23 @@ export default function HomePage() {
 
             <div className="route-card-body">
               <div>
-                <div className="eyebrow eyebrow-cyan">CURSO FORMATIVO INTENSIVO</div>
-                <h2 className="route-title">IA para Todos</h2>
+                <div className="eyebrow eyebrow-cyan">FORMACIÓN PRIVADA</div>
+                <h2 className="route-title">Cursos personalizados</h2>
                 <p className="route-desc">
-                  Aprende a dirigir herramientas y modelos de inteligencia artificial desde cero en una sesión ejecutiva de 3 horas en vivo con Humberto Bouché.
+                  Un curso armado para tu empresa, o para ti si eres ejecutivo y prefieres aprender en privado.
                 </p>
                 <ul className="route-feature-list">
-                  <li>Modalidad online o presencial en Ciudad de Panamá</li>
-                  <li>Modelos de lenguaje, visión, agentes y automatización</li>
-                  <li>Ejemplos prácticos aplicados a tu día a día</li>
-                  <li>Sesiones reducidas con resolución de dudas</li>
+                  <li>Para equipos completos o uno a uno</li>
+                  <li>Con ejemplos de tu propio trabajo</li>
+                  <li>Desde cero, sin tecnicismos</li>
+                  <li>Presencial u online, en la fecha que acordemos</li>
                 </ul>
               </div>
               <a href="/ai-para-todos/" className="btn btn-glass">
-                Ver temario y fechas →
+                Ver los cursos →
               </a>
             </div>
           </article>
-        </div>
-      </section>
-
-      {/* Convocatorias Section */}
-      <section className="section" id="fechas" style={{ paddingTop: 0 }} aria-label="Convocatorias de formación">
-        <div className="glass-card highlight" style={{ maxWidth: "800px", margin: "0 auto", textAlign: "center", padding: "36px 28px" }}>
-          <div className="eyebrow">CONVOCATORIA EN CIUDAD DE PANAMÁ</div>
-          <h2 style={{ fontSize: "28px", fontWeight: 800, color: "var(--text-pure)", marginBottom: "12px" }}>
-            Próximas Fechas por Confirmar
-          </h2>
-          <p style={{ fontSize: "15px", color: "var(--text-muted)", marginBottom: "20px" }}>
-            Nuevas sesiones grupales y corporativas en coordinación. Consulta disponibilidad para sumarte a la lista de espera o coordinar un taller privado:
-          </p>
-          <div style={{ display: "inline-flex", flexDirection: "column", gap: "8px", background: "rgba(7, 21, 43, 0.7)", padding: "20px 30px", borderRadius: "var(--radius-md)", border: "1px solid var(--border-gold)", marginBottom: "20px" }}>
-            <span style={{ fontSize: "18px", fontWeight: 800, color: "var(--gold-champagne)" }}>Modalidad Virtual y Presencial</span>
-            <span style={{ fontSize: "14px", color: "var(--text-high)" }}>San Francisco, Ciudad de Panamá</span>
-            <span style={{ fontSize: "12.5px", color: "var(--text-dim)" }}>Referencia de edición previa: 3 de octubre de 2026 (Finalizada)</span>
-          </div>
-          <div>
-            <a href="/ai-para-todos/#fechas" className="btn btn-gold">
-              Consultar convocatoria e inscripción →
-            </a>
-          </div>
         </div>
       </section>
 

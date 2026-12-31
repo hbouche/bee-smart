@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteOrigin } from "./site-data";
 
-export function pageMetadata(title: string, description: string, path: string, image = "/og.png"): Metadata {
+export function pageMetadata(title: string, description: string, path: string, image = "/og-empresas.jpg"): Metadata {
   const url = `${siteOrigin}${path}`;
   return {
     title, description,

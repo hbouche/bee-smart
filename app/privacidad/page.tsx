@@ -25,7 +25,7 @@ export default function PrivacidadPage() {
 
           <h2>Qué recibimos</h2>
           <p>
-            Nombre, correo, teléfono y, en solicitudes empresariales, empresa, interés y necesidad. En reservas de IA para Todos también recibimos la sesión elegida, nivel de conocimiento, temas de interés y comprobante de pago.
+            Nombre, correo, teléfono y, en solicitudes empresariales, empresa, interés y necesidad. En ediciones anteriores de IA para Todos también recibimos la sesión elegida, nivel de conocimiento, temas de interés y comprobante de pago.
           </p>
 
           <h2>Para qué los usamos</h2>
@@ -35,7 +35,7 @@ export default function PrivacidadPage() {
 
           <h2>Formularios, agenda y servicios externos</h2>
           <p>
-            Las solicitudes se recopilan mediante Google Forms. Las llamadas se reservan mediante Google Calendar y se realizan por Google Meet. Google gestiona la disponibilidad y los datos que compartes al reservar, como nombre, correo, teléfono, empresa y motivo de la llamada; al utilizar estos servicios también aplican sus condiciones y política de privacidad. Subir un comprobante en el formulario de IA para Todos requiere iniciar sesión en Google. El sitio se aloja en Render; WhatsApp y el correo son canales alternativos de contacto y tienen sus propias condiciones.
+            Las solicitudes se recopilan mediante Google Forms. Las llamadas se reservan mediante Google Calendar y se realizan por Google Meet. Google gestiona la disponibilidad y los datos que compartes al reservar, como nombre, correo, teléfono, empresa y motivo de la llamada; al utilizar estos servicios también aplican sus condiciones y política de privacidad. El sitio se aloja en Render; WhatsApp y el correo son canales alternativos de contacto y tienen sus propias condiciones.
           </p>
 
           <h2 id="analytics">Medición del sitio y cookies</h2>

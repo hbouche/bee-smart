@@ -2,11 +2,11 @@
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "../site-chrome";
 import { EmpresasCanvas } from "./empresas-canvas";
-import { businessFormUrl, bookingUrl } from "../site-data";
+import { businessFormUrl, whatsappLinks } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "BEE SMART Empresas | Soluciones de Inteligencia Artificial para Negocios",
-  description: "Arquitectura e implementación de IA para empresas en Panamá. Automatización de procesos, consultoría estratégica y desarrollo a medida con supervisión humana.",
+  title: "Transformar tu empresa con IA | BEE SMART",
+  description: "Escoge una tarea que hoy les quita horas. La probamos con IA, tu equipo aprueba y aprende a manejarla. Desde Panamá, también para equipos de otros países.",
   alternates: { canonical: "https://bee-smart.ai/empresas/" },
 };
 
@@ -18,23 +18,17 @@ export default function EmpresasPage() {
       {/* Section 1: Hero Empresas */}
       <section className="hero-section">
         <div className="hero-content">
-          <div className="eyebrow">BEE SMART EMPRESAS · PANAMÁ</div>
+          <div className="eyebrow">PARA EMPRESAS</div>
           <h1 className="hero-headline">
-            Arquitectura de IA con supervisión humana para <em>operaciones críticas.</em>
+            Escoge una tarea que hoy les quita horas. <em>La resolvemos con IA.</em>
           </h1>
           <p className="hero-subhead">
-            Diseñamos e implementamos sistemas de agentes y flujos de inteligencia artificial con compuertas de validación por tu equipo, integrados de forma gradual a tus herramientas y bases de datos actuales.
+            Empezamos con un solo proceso, como cotizaciones, facturas o inventario. Lo conectamos con lo que ya usas y tu gente aprueba antes de que algo salga.
           </p>
 
           <div className="hero-ctas">
-            <a
-              href={businessFormUrl}
-              target="_blank"
-              rel="noreferrer"
-              data-event="business_form_click"
-              className="btn btn-gold"
-            >
-              Solicitar propuesta en Google Forms ↗
+            <a href="/agenda/" className="btn btn-gold">
+              Agendar 30 minutos →
             </a>
             <a href="#mecanismo" className="btn btn-glass">
               Ver cómo funciona ↓
@@ -43,16 +37,16 @@ export default function EmpresasPage() {
 
           <div className="hero-facts-bar">
             <div className="fact-item">
-              <span className="fact-number" style={{ fontSize: "18px" }}>Control</span>
-              <span className="fact-label">Supervisión Humana Activa</span>
+              <span className="fact-number" style={{ fontSize: "18px" }}>Tu gente</span>
+              <span className="fact-label">Aprueba cada paso importante</span>
             </div>
             <div className="fact-item">
-              <span className="fact-number" style={{ fontSize: "18px" }}>Gradual</span>
-              <span className="fact-label">Integración Sobre Tus Herramientas</span>
+              <span className="fact-number" style={{ fontSize: "18px" }}>Tus sistemas</span>
+              <span className="fact-label">Trabajamos sobre lo que ya usas</span>
             </div>
             <div className="fact-item">
               <span className="fact-number" style={{ fontSize: "18px" }}>Panamá</span>
-              <span className="fact-label">Sede & Acompañamiento</span>
+              <span className="fact-label">Y equipos de otros países</span>
             </div>
           </div>
         </div>
@@ -60,36 +54,36 @@ export default function EmpresasPage() {
         <div className="hero-visual">
           <div className="hero-visual-card">
             <div className="visual-card-badge">
-              <span>Orquestador Modular</span>
-              <span><span className="pulse-dot" /> Operación Asistida</span>
+              <span>Ejemplo: una cotización</span>
+              <span><span className="pulse-dot" /> Con revisión</span>
             </div>
 
             <div className="pipeline-preview">
               <div className="pipeline-step">
                 <div className="step-icon">01</div>
                 <div className="step-body">
-                  <div className="step-title">Ingesta y Normalización</div>
-                  <div className="step-desc">Facturas, correos, inventario y solicitudes</div>
+                  <div className="step-title">Llega la solicitud</div>
+                  <div className="step-desc">Por correo, WhatsApp o formulario</div>
                 </div>
-                <span className="step-badge">Flujo Activo</span>
+                <span className="step-badge">Entrada</span>
               </div>
 
               <div className="pipeline-step active-gate">
-                <div className="step-icon">⚡</div>
+                <div className="step-icon">02</div>
                 <div className="step-body">
-                  <div className="step-title">Compuerta de Supervisión Humana</div>
-                  <div className="step-desc">Aprobación obligatoria antes de ejecutar</div>
+                  <div className="step-title">Una persona revisa y aprueba</div>
+                  <div className="step-desc">La IA prepara la cotización; tu equipo decide</div>
                 </div>
-                <span className="step-badge">Control Crítico</span>
+                <span className="step-badge">Tú decides</span>
               </div>
 
               <div className="pipeline-step">
                 <div className="step-icon">03</div>
                 <div className="step-body">
-                  <div className="step-title">Despacho hacia Sistemas Centrales</div>
-                  <div className="step-desc">ERP, CRM, contabilidad y mensajería</div>
+                  <div className="step-title">Sale al cliente</div>
+                  <div className="step-desc">Y queda registrada en tu sistema</div>
                 </div>
-                <span className="step-badge">Salida Guiada</span>
+                <span className="step-badge">Listo</span>
               </div>
             </div>
           </div>
@@ -99,19 +93,19 @@ export default function EmpresasPage() {
       {/* Section 2: 6 Operational Opportunities */}
       <section className="section-container" style={{ padding: "70px 0" }}>
         <div className="section-header" style={{ textAlign: "center", maxWidth: "720px", margin: "0 auto 50px" }}>
-          <div className="eyebrow eyebrow-cyan">OPORTUNIDADES DE IMPACTO</div>
-          <h2 className="section-title">6 áreas donde la IA genera resultados tangibles</h2>
+          <div className="eyebrow eyebrow-cyan">POR DÓNDE EMPEZAR</div>
+          <h2 className="section-title">Seis tareas donde la IA ayuda</h2>
           <p className="section-subtitle" style={{ margin: "0 auto" }}>
-            No reemplazamos a tu personal: eliminamos la fricción administrativa para que tu equipo se concentre en decisiones estratégicas.
+            No reemplazamos a tu gente. Le quitamos trabajo repetitivo.
           </p>
         </div>
 
         <div className="opportunities-grid">
           <div className="opp-card">
-            <div className="opp-num">01 / ATENCIÓN & TRIAJE</div>
-            <h3 className="opp-title">Atención al cliente 24/7</h3>
+            <div className="opp-num">01 / ATENCIÓN</div>
+            <h3 className="opp-title">Responder a tus clientes</h3>
             <p className="opp-text">
-              Agentes que responden consultas frecuentes, recopilan datos de clientes y escalan casos sensibles a supervisores humanos con historial completo.
+              Contesta las preguntas de siempre, toma los datos y pasa los casos delicados a una persona.
             </p>
           </div>
 
@@ -119,7 +113,7 @@ export default function EmpresasPage() {
             <div className="opp-num">02 / COTIZACIONES</div>
             <h3 className="opp-title">Cotizaciones y propuestas</h3>
             <p className="opp-text">
-              Generación automática de presupuestos basados en listas de precios, inventario en tiempo real y reglas de margen preaprobadas por gerencia.
+              Prepara la cotización con tu lista de precios y tus márgenes. Tu equipo la revisa y la envía.
             </p>
           </div>
 
@@ -135,18 +129,18 @@ export default function EmpresasPage() {
             <div className="card-bg-veil" aria-hidden="true" />
             <div className="card-visual-content">
               <div className="opp-num">03 / DOCUMENTOS</div>
-              <h3 className="opp-title">Procesamiento de facturas</h3>
+              <h3 className="opp-title">Facturas</h3>
               <p className="opp-text">
-                Lectura, extracción y conciliación de documentos de compra y venta contra órdenes existentes sin captura manual de datos.
+                Compara cada factura con la orden y lo recibido, y avisa cuando algo no cuadra.
               </p>
             </div>
           </div>
 
           <div className="opp-card">
-            <div className="opp-num">04 / COMPRAS & STOCK</div>
-            <h3 className="opp-title">Gestión de inventario</h3>
+            <div className="opp-num">04 / COMPRAS</div>
+            <h3 className="opp-title">Inventario</h3>
             <p className="opp-text">
-              Predicción de reposición según estacionalidad y generación de borradores de órdenes de compra con umbrales de seguridad.
+              Muestra qué se está acabando y deja listo un borrador del pedido.
             </p>
           </div>
 
@@ -155,7 +149,7 @@ export default function EmpresasPage() {
               src="/images/ingredienta-session-1280.webp"
               srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w"
               sizes="(max-width: 980px) 100vw, 400px"
-              alt="Humberto Bouché liderando una sesión de adopción de ecosistema de IA junto al equipo de Ingredienta"
+              alt="Equipo de Ingredienta en una sesión de trabajo de BEE SMART"
               loading="lazy"
               className="card-bg-photo"
               style={{ objectPosition: "center 35%" }}
@@ -163,18 +157,18 @@ export default function EmpresasPage() {
             <div className="card-bg-veil" aria-hidden="true" />
             <div className="card-visual-content">
               <div className="opp-num">05 / EQUIPO</div>
-              <h3 className="opp-title">Onboarding y capacitación</h3>
+              <h3 className="opp-title">Entrenar al personal</h3>
               <p className="opp-text">
-                Sistemas de consulta interna entrenados exclusivamente sobre los manuales, políticas y procedimientos operativos de tu negocio.
+                El personal pregunta y recibe la respuesta de tus propios manuales.
               </p>
             </div>
           </div>
 
           <div className="opp-card">
             <div className="opp-num">06 / CONTROL</div>
-            <h3 className="opp-title">Auditoría y cumplimiento</h3>
+            <h3 className="opp-title">Revisión y cumplimiento</h3>
             <p className="opp-text">
-              Supervisión continua de transacciones para detectar desviaciones, anomalías o incumplimiento de directivas internas en tiempo real.
+              Reúne la evidencia y marca lo raro para que alguien lo revise.
             </p>
           </div>
         </div>
@@ -183,10 +177,10 @@ export default function EmpresasPage() {
       {/* Section 3: Anatomy Canvas */}
       <section className="anatomy-section" id="mecanismo" aria-label="Mecanismo de supervisión">
         <div style={{ textAlign: "center", maxWidth: "720px", margin: "0 auto" }}>
-          <div className="eyebrow">EL MECANISMO DE CONTROL</div>
-          <h2 className="section-title">Anatomía del Orquestador Modular</h2>
+          <div className="eyebrow">QUIÉN DECIDE</div>
+          <h2 className="section-title">La IA prepara. Tu equipo aprueba.</h2>
           <p className="section-subtitle" style={{ margin: "0 auto" }}>
-            Ejemplo conceptual de puntos de aprobación humana antes de acciones críticas.
+            Así se mueve el trabajo, de la entrada a la salida.
           </p>
         </div>
 
@@ -194,26 +188,26 @@ export default function EmpresasPage() {
 
         <div className="anatomy-callouts-grid">
           <div className="callout-box">
-            <div className="callout-header">01. INGESTA</div>
-            <h4 className="callout-heading">Datos y Documentos</h4>
+            <div className="callout-header">01. ENTRA</div>
+            <h4 className="callout-heading">La información</h4>
             <p className="callout-desc">
-              Captura estructurada desde correo, WhatsApp, formularios y archivos sin alterar tus repositorios.
+              Llega por correo, WhatsApp, formularios o archivos.
             </p>
           </div>
 
           <div className="callout-box gate-box">
-            <div className="callout-header">02. COMPUERTA HUMANA</div>
-            <h4 className="callout-heading">Validación por Supervisor</h4>
+            <div className="callout-header">02. SE REVISA</div>
+            <h4 className="callout-heading">Una persona aprueba</h4>
             <p className="callout-desc">
-              La IA formula la recomendación, pero la confirmación final requiere autorización humana explícita.
+              La IA propone. Nada importante sale sin un sí de tu equipo.
             </p>
           </div>
 
           <div className="callout-box">
-            <div className="callout-header">03. DESPACHO</div>
-            <h4 className="callout-heading">Sistemas Centrales</h4>
+            <div className="callout-header">03. SALE</div>
+            <h4 className="callout-heading">A tus sistemas</h4>
             <p className="callout-desc">
-              Actualización segura en ERP, CRM o pasarelas mediante conectores controlados y auditables.
+              Queda guardado en las herramientas que ya usas.
             </p>
           </div>
         </div>
@@ -222,19 +216,19 @@ export default function EmpresasPage() {
       {/* Section 4: 3-Step Methodology */}
       <section className="section-container" style={{ padding: "70px 0" }}>
         <div className="section-header" style={{ textAlign: "center", maxWidth: "720px", margin: "0 auto 50px" }}>
-          <div className="eyebrow">METODOLOGÍA DE ADOPCIÓN</div>
-          <h2 className="section-title">La ruta en 3 etapas hacia la madurez en IA</h2>
+          <div className="eyebrow">CÓMO TRABAJAMOS</div>
+          <h2 className="section-title">Tres pasos</h2>
           <p className="section-subtitle" style={{ margin: "0 auto" }}>
-            Un camino estructurado para minimizar riesgos y orientar la tecnología hacia el ahorro efectivo de horas de trabajo.
+            Empezamos pequeño y seguimos solo si funciona.
           </p>
         </div>
 
         <div className="steps-grid">
           <div className="step-card">
             <div className="step-badge-large">01</div>
-            <h3 className="step-card-title">Diagnóstico y Prueba de Concepto</h3>
+            <h3 className="step-card-title">Vemos y probamos</h3>
             <p className="step-card-text">
-              Revisamos tus flujos de trabajo actuales para priorizar un prototipo y acordar alcance y plazos según el diagnóstico de tu operación, sin garantías preestablecidas.
+              Revisamos cómo se trabaja hoy, escogemos una tarea y hacemos una prueba. El alcance y el plazo se acuerdan antes.
             </p>
           </div>
 
@@ -243,7 +237,7 @@ export default function EmpresasPage() {
               src="/images/ingredienta-session-1280.webp"
               srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w"
               sizes="(max-width: 980px) 100vw, 420px"
-              alt="Sesión de implementación y supervisión de IA en sala de juntas de Ingredienta"
+              alt="Equipo de Ingredienta alrededor de la mesa durante una sesión de trabajo"
               loading="lazy"
               className="card-bg-photo"
               style={{ objectPosition: "55% 30%" }}
@@ -251,18 +245,18 @@ export default function EmpresasPage() {
             <div className="card-bg-veil" aria-hidden="true" />
             <div className="card-visual-content">
               <div className="step-badge-large">02</div>
-              <h3 className="step-card-title">Implementación con Supervisión</h3>
+              <h3 className="step-card-title">Lo ponemos a trabajar</h3>
               <p className="step-card-text">
-                Conectamos los modelos con tus herramientas cotidianas y capacitamos a tu equipo en la dirección de agentes y control de compuertas de supervisión.
+                Lo conectamos con tus herramientas y enseñamos a tu equipo a usarlo y a revisarlo.
               </p>
             </div>
           </div>
 
           <div className="step-card">
             <div className="step-badge-large">03</div>
-            <h3 className="step-card-title">Autonomía Guiada y Escalamiento</h3>
+            <h3 className="step-card-title">Tu equipo se queda a cargo</h3>
             <p className="step-card-text">
-              Tu empresa asume la operación interna asistida. Dejamos documentación técnica completa, métricas de desempeño y protocolos de mantenimiento.
+              Dejamos todo explicado por escrito y una persona responsable. Luego seguimos con la próxima tarea.
             </p>
           </div>
         </div>
@@ -271,47 +265,46 @@ export default function EmpresasPage() {
       {/* Section 5: IA 101 Corp Card */}
       <section className="corp-training-card corp-training-showcase" aria-label="Capacitación corporativa">
         <div className="corp-training-copy">
-          <div className="eyebrow eyebrow-cyan">CAPACITACIÓN EJECUTIVA IN-COMPANY</div>
+          <div className="eyebrow eyebrow-cyan">PARA TU EQUIPO</div>
           <h2 style={{ fontSize: "28px", fontWeight: 900, color: "var(--text-pure)", marginBottom: "14px" }}>
-            Taller Corporativo IA 101
+            Curso personalizado para tu empresa
           </h2>
           <p style={{ fontSize: "15px", color: "var(--text-high)", lineHeight: 1.65, marginBottom: "16px" }}>
-            Sesión intensiva privada para comités ejecutivos y mandos medios. Alineamos a tu liderazgo sobre capacidades reales, riesgos, gobernanza y aplicaciones prioritarias en tu sector.
+            Tu equipo aprende con tareas de su propio trabajo. El contenido, la duración y el precio se acuerdan según el grupo.
           </p>
-          <span className="price-historical-tag">
-            Referencia histórica: desde USD 500 (servicio IA 101 corporativo). Consulta precio y condiciones vigentes antes de coordinar.
-          </span>
-
           <div className="corp-training-actions">
             <a href="/agenda/" className="btn btn-gold">
-              Agendar llamada de diagnóstico
+              Agendar 30 minutos
             </a>
-            <a href="https://wa.me/50764301378" target="_blank" rel="noopener noreferrer" className="btn btn-glass">
+            <a href={whatsappLinks.team} target="_blank" rel="noopener noreferrer" className="btn btn-glass">
               Consultar por WhatsApp
+            </a>
+            <a href={businessFormUrl} target="_blank" rel="noreferrer" data-event="business_form_click" className="btn btn-glass">
+              Pedir propuesta por escrito
             </a>
           </div>
         </div>
 
-        <div className="corp-training-gallery" aria-label="Evidencia de sesiones corporativas en vivo">
+        <div className="corp-training-gallery" aria-label="Sesiones con empresas">
           <figure className="corp-session-frame corp-session-primary">
             <img
               src="/images/capacidad-interna-session.webp"
               srcSet="/images/capacidad-interna-session-640.webp 640w, /images/capacidad-interna-session.webp 960w"
               sizes="(max-width: 980px) 100vw, 280px"
-              alt="Humberto Bouché presentando arquitectura de Capacidad Interna ante un equipo directivo"
+              alt="Equipo directivo en una sesión de BEE SMART, con el facilitador al fondo"
               loading="lazy"
             />
-            <figcaption className="corp-session-caption">Capacidad Interna · Sesión Directiva</figcaption>
+            <figcaption className="corp-session-caption">Sesión con un equipo directivo</figcaption>
           </figure>
           <figure className="corp-session-frame corp-session-secondary">
             <img
               src="/images/ingredienta-session-1280.webp"
               srcSet="/images/ingredienta-session-640.webp 640w, /images/ingredienta-session-1280.webp 1280w"
               sizes="(max-width: 980px) 100vw, 280px"
-              alt="Capacitación ejecutiva sobre ecosistema de IA en las instalaciones de Ingredienta"
+              alt="Sesión de trabajo en las instalaciones de Ingredienta"
               loading="lazy"
             />
-            <figcaption className="corp-session-caption">Ecosistema de IA · Caso Ingredienta</figcaption>
+            <figcaption className="corp-session-caption">Sesión con Ingredienta</figcaption>
           </figure>
         </div>
       </section>

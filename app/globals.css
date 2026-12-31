@@ -2904,3 +2904,51 @@ dialog.mobile-nav-dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+/* Session photos: the team in front, the facilitator in the background. */
+.hero-photo {
+  margin: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.hero-photo-tall img {
+  aspect-ratio: 1 / 1;
+  object-position: 50% 48%;
+}
+.course-card-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-pure);
+  margin-bottom: 8px;
+}
+.course-card-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* Keep the measurement notice small enough on phones to leave the main buttons visible. */
+@media (max-width: 760px) {
+  .analytics-consent {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .analytics-consent strong { display: none; }
+  .analytics-consent p { font-size: 0.8125rem; line-height: 1.4; margin: 0; }
+  .analytics-consent-actions { gap: 8px; flex-wrap: nowrap; }
+  .analytics-consent-actions button { padding: 6px 8px; font-size: 0.8125rem; }
+}
+
+/* The three boxes under the diagram say the same thing, and the diagram text does not fit on a phone. */
+@media (max-width: 760px) {
+  .anatomy-canvas-container { display: none; }
+}

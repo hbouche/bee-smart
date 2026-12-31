@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { analyticsPageLocation, analyticsPreferenceKey, analyticsReferrer, contactEvent, googleAnalyticsId, isAnalyticsHost, metaPixelId } from "./analytics-data";
-import { sessions } from "./site-data";
 
 type Choice = "all" | "analytics" | "rejected";
 type MeasurementWindow = Window & {
@@ -70,7 +69,7 @@ function startMetaPixel() {
   measurement._fbq = fbq;
   fbq("init", metaPixelId);
   fbq("track", "PageView");
-  if (window.location.pathname.startsWith("/ai-para-todos")) fbq("track", "ViewContent", { content_name: "IA para Todos" });
+  if (window.location.pathname.startsWith("/ai-para-todos")) fbq("track", "ViewContent", { content_name: "Cursos personalizados" });
   const script = document.createElement("script");
   script.id = "bee-smart-meta-pixel";
   script.async = true;
@@ -138,22 +137,14 @@ export function GoogleAnalytics() {
       if (!link) return;
       const name = contactEvent(link.href, link.dataset.event);
       if (!name) return;
-      const courseSession = sessions.find(session => session.id === link.dataset.sessionId)?.id;
       const location = link.closest("header") ? "header" : link.closest("footer") ? "footer" : link.classList.contains("whatsapp-float") ? "floating" : "content";
       (window as MeasurementWindow).gtag?.("event", name, {
         cta_location: location,
-        ...(courseSession ? { course_session: courseSession } : {}),
       });
-      if (choice === "all") {
-        if (name === "booking_click") (window as MeasurementWindow).fbq?.("track", "Schedule", { cta_location: location });
-        else {
-          const contactType = name === "registration_click" ? "course_registration" : name === "business_form_click" ? "business_form" : name === "whatsapp_click" ? "whatsapp" : "email";
-          (window as MeasurementWindow).fbq?.("track", "Contact", {
-            contact_type: contactType,
-            cta_location: location,
-            ...(courseSession ? { course_session: courseSession } : {}),
-          });
-        }
+      // Opening the agenda or the calendar is interest, not a booked call, so Meta never receives "Schedule" from a click.
+      if (choice === "all" && name !== "agenda_open") {
+        const contactType = name === "booking_click" ? "calendar" : name === "business_form_click" ? "business_form" : name === "whatsapp_click" ? "whatsapp" : "email";
+        (window as MeasurementWindow).fbq?.("track", "Contact", { contact_type: contactType, cta_location: location });
       }
     };
     document.addEventListener("click", trackClick);
@@ -181,7 +172,7 @@ export function GoogleAnalytics() {
 
   if (!visible) return null;
   return <section className="analytics-consent" aria-label="Preferencias de medición">
-    <div><strong>¿Nos ayudas a mejorar el sitio?</strong><p>Con tu permiso, usamos Google Analytics para medir visitas y Meta Pixel para entender el rendimiento de nuestras campañas. Puedes cambiar tu decisión en el pie de página. <a href="/privacidad/#analytics">Más información</a>.</p></div>
+    <div><strong>¿Nos ayudas a mejorar el sitio?</strong><p>Con tu permiso medimos visitas (Google Analytics) y campañas (Meta Pixel). Puedes cambiarlo en el pie de página. <a href="/privacidad/#analytics">Más información</a>.</p></div>
     <div className="analytics-consent-actions"><button type="button" onClick={() => choose("all")}>Aceptar todo</button><button type="button" onClick={() => choose("analytics")}>Solo analítica</button><button type="button" onClick={() => choose("rejected")}>Rechazar</button>{choice && <button type="button" onClick={() => setVisible(false)}>Cerrar</button>}</div>
   </section>;
 }

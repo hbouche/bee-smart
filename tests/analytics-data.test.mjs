@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { analyticsPageLocation, analyticsReferrer, contactEvent, isAnalyticsHost, metaPixelId } from "../app/analytics-data.ts";
 
 test("analytics keeps campaign attribution and strips personal URL parameters", () => {
@@ -12,10 +13,10 @@ test("analytics keeps campaign attribution and strips personal URL parameters", 
 test("contact events are explicit clicks and do not expose destinations or form data", () => {
   assert.equal(contactEvent("https://wa.me/50764301378?text=private", undefined), "whatsapp_click");
   assert.equal(contactEvent("mailto:hb@bee-smart.ai?body=private", undefined), "email_click");
-  assert.equal(contactEvent("https://docs.google.com/forms/d/e/example/viewform", "registration_click"), "registration_click");
+  assert.equal(contactEvent("https://docs.google.com/forms/d/e/example/viewform", "registration_click"), null);
   assert.equal(contactEvent("https://docs.google.com/forms/d/e/example/viewform", "business_form_click"), "business_form_click");
-  assert.equal(contactEvent("https://bee-smart.ai/agenda/", undefined), "booking_click");
-  assert.equal(contactEvent("https://www.bee-smart.ai/agenda", undefined), "booking_click");
+  assert.equal(contactEvent("https://bee-smart.ai/agenda/", undefined), "agenda_open");
+  assert.equal(contactEvent("https://www.bee-smart.ai/agenda", undefined), "agenda_open");
   assert.equal(contactEvent("https://calendar.app.google/example", "booking_click"), "booking_click");
   assert.equal(contactEvent("https://elsewhere.example/", "registration_click"), null);
   assert.equal(contactEvent("https://wa.me/another-number", undefined), null);
@@ -30,4 +31,8 @@ test("analytics is limited to the public website", () => {
 
 test("Meta Pixel uses the configured BEE SMART dataset", () => {
   assert.equal(metaPixelId, "1353476229901137");
+});
+
+test("opening the agenda is never reported to Meta as a scheduled call", () => {
+  assert.doesNotMatch(readFileSync(new URL("../app/google-analytics.tsx", import.meta.url), "utf8"), /"track", "Schedule"/);
 });

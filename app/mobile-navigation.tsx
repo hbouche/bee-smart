@@ -33,7 +33,7 @@ export function MobileNavigation({ active, ctaHref, ctaLabel, email, whatsapp, p
   const items = [
     ["home", "/", "Inicio", "/"],
     ["business", "/empresas/", "Empresas", "/empresas/"],
-    ["learn", "/ai-para-todos/", "IA para Todos", "/ai-para-todos/"],
+    ["learn", "/ai-para-todos/", "Cursos personalizados", "/ai-para-todos/"],
     ["agenda", "/agenda/", "Agenda una llamada", "/agenda/"],
     ["contact", "/contacto/", "Contacto Directo", "/contacto/"],
     ["privacy", "/privacidad/", "Política de Privacidad", "/privacidad/"]

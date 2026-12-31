@@ -26,14 +26,14 @@ for (const route of routes) {
     }
   });
 }
-test("calendario coherente y reserva sujeta a validación", () => {
-  for (const route of ["", "ai-para-todos"]) {
-    const html = read(route);
-    assert.match(html, /San Francisco/);
-    assert.match(html, /por confirmar|finalizada/i);
+test("cursos solo personalizados: sin fechas, precios ni inscripción abierta", () => {
+  for (const route of ["", "ai-para-todos", "empresas", "agenda", "contacto"]) {
+    const html = markup(read(route));
+    assert.doesNotMatch(html, /IA para Todos|por confirmar|histórica|finalizada|lista de espera|USD 500|\$75|GPT-4o|Claude 3\.5/i);
   }
-  assert.match(read("ai-para-todos"), /después de validar el pago/);
-  assert.match(markup(read("ai-para-todos")), /<h1>[\s\S]*?IA[\s\S]*?Todos\.[\s\S]*?<\/h1>/);
+  const courses = markup(read("ai-para-todos"));
+  assert.match(courses, /curso%20personalizado%20para%20mi%20equipo/);
+  assert.match(courses, /curso%20privado/);
 });
 test("captación personal y empresarial con Google Forms", () => {
   const html = markup(read("contacto"));

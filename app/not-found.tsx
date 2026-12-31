@@ -24,7 +24,7 @@ export default function NotFound() {
               Empresas
             </a>
             <a href="/ai-para-todos/" className="btn btn-glass">
-              IA para Todos
+              Cursos personalizados
             </a>
             <a href="/contacto/" className="btn btn-glass">
               Contacto

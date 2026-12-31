@@ -12,7 +12,7 @@ export const contact = {
   email: "hb@bee-smart.ai",
   phoneDisplay: "+507 6430-1378",
   phone: "50764301378",
-  whatsapp: "https://wa.me/50764301378?text=Hola%20Humberto%2C%20vi%20BEE%20SMART%20y%20quiero%20conversar.",
+  whatsapp: "https://wa.me/50764301378?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20BEE%20SMART.%20Quiero%20ver%20qu%C3%A9%20podemos%20mejorar%20en%20mi%20empresa.",
 };
 
 export function Brand({ footer = false }: { footer?: boolean }) {
@@ -37,7 +37,7 @@ export function SiteHeader({ active = "home", ctaHref = "/agenda/", ctaLabel = "
         <nav className="header-nav desktop-nav" aria-label="Navegación principal">
           <a className={active === "home" ? "active" : ""} href="/" aria-current={active === "home" ? "page" : undefined}>Inicio</a>
           <a className={active === "business" ? "active" : ""} href="/empresas/" aria-current={active === "business" ? "page" : undefined}>Empresas</a>
-          <a className={active === "learn" ? "active" : ""} href="/ai-para-todos/" aria-current={active === "learn" ? "page" : undefined}>IA para Todos</a>
+          <a className={active === "learn" ? "active" : ""} href="/ai-para-todos/" aria-current={active === "learn" ? "page" : undefined}>Cursos personalizados</a>
           <a className={active === "agenda" ? "active" : ""} href="/agenda/" aria-current={active === "agenda" ? "page" : undefined}>Agenda</a>
           <a className={active === "contact" ? "active" : ""} href="/contacto/" aria-current={active === "contact" ? "page" : undefined}>Contacto</a>
         </nav>
@@ -58,7 +58,7 @@ export function SiteFooter() {
           <div>
             <Brand footer />
             <p className="footer-brand-desc">
-              Educación e implementación de inteligencia artificial para profesionales y organizaciones en Panamá.
+              Ayudamos a las empresas a transformar su trabajo con inteligencia artificial. Desde Panamá, para equipos de aquí y de otros países.
             </p>
             <span className="footer-copyright">
               &copy; 2026 BEE SMART · Ciudad de Panamá · Todos los derechos reservados.
@@ -70,7 +70,7 @@ export function SiteFooter() {
             <ul className="footer-links">
               <li><a href="/">Inicio</a></li>
               <li><a href="/empresas/">BEE SMART Empresas</a></li>
-              <li><a href="/ai-para-todos/">Curso IA para Todos</a></li>
+              <li><a href="/ai-para-todos/">Cursos personalizados</a></li>
               <li><a href="/agenda/">Agenda llamada Meet</a></li>
               <li><a href="/contacto/">Canales de Contacto</a></li>
             </ul>
@@ -93,7 +93,7 @@ export function SiteFooter() {
 
 export function WhatsAppButton() {
   return (
-    <a className="whatsapp-float" href={contact.whatsapp} target="_blank" rel="noreferrer" aria-label="Conversar con Humberto por WhatsApp">
+    <a className="whatsapp-float" href={contact.whatsapp} target="_blank" rel="noreferrer" aria-label="Conversar con BEE SMART por WhatsApp">
       <span aria-hidden="true">↗</span> WhatsApp
     </a>
   );
