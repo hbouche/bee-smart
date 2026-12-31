@@ -75,7 +75,7 @@ export function MobileNavigation({ active, ctaHref, ctaLabel, email, whatsapp, p
             type="button"
             onClick={close}
             aria-label="Cerrar menú"
-            style={{ background: "rgba(255,255,255,0.08)", border: "1px solid var(--border-card)", borderRadius: "4px", color: "var(--text-high)", padding: "6px 12px", cursor: "pointer", fontSize: "14px" }}
+            style={{ background: "rgba(11, 31, 63, 0.112)", border: "1px solid var(--border-card)", borderRadius: "4px", color: "var(--text-high)", padding: "6px 12px", cursor: "pointer", fontSize: "14px" }}
           >
             Cerrar &times;
           </button>

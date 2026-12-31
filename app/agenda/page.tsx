@@ -52,12 +52,12 @@ export default function AgendaPage() {
               La llamada es por Google Meet.
             </p>
           </div>
-          <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--cyan-bright)", background: "rgba(0,229,255,0.12)", padding: "5px 12px", borderRadius: "20px", border: "1px solid rgba(0,229,255,0.25)" }}>
+          <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--cyan-bright)", background: "rgba(11, 110, 120, 0.12)", padding: "5px 12px", borderRadius: "20px", border: "1px solid rgba(11, 110, 120, 0.25)" }}>
             Hora de Panamá
           </span>
         </div>
 
-        <div style={{ background: "#061122", borderRadius: "var(--radius-lg)", border: "1px solid var(--border-card)", overflow: "hidden", minHeight: "680px", marginBottom: "24px" }}>
+        <div style={{ background: "#F7F1E4", borderRadius: "var(--radius-lg)", border: "1px solid var(--border-card)", overflow: "hidden", minHeight: "680px", marginBottom: "24px" }}>
           <iframe
             src={bookingEmbedUrl}
             style={{ border: 0, width: "100%", height: "700px" }}

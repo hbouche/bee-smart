@@ -40,7 +40,7 @@ export default function ContactoPage() {
 
         <a href={whatsappLinks.business} target="_blank" rel="noopener noreferrer" className="channel-card">
           <div>
-            <span className="channel-tag" style={{ color: "#10B981", background: "rgba(16,185,129,0.12)" }}>
+            <span className="channel-tag" style={{ color: "#0A6B49", background: "rgba(16, 185, 129, 0.12)" }}>
               CANAL DIRECTO
             </span>
             <h2 className="channel-title">WhatsApp</h2>
@@ -53,7 +53,7 @@ export default function ContactoPage() {
 
         <a href="mailto:hb@bee-smart.ai" className="channel-card">
           <div>
-            <span className="channel-tag" style={{ color: "var(--gold-champagne)", background: "rgba(245,208,97,0.12)" }}>
+            <span className="channel-tag" style={{ color: "var(--gold-champagne)", background: "rgba(138, 90, 0, 0.12)" }}>
               CORREO DIRECTO
             </span>
             <h2 className="channel-title">hb@bee-smart.ai</h2>

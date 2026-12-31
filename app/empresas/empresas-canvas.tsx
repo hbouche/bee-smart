@@ -43,7 +43,7 @@ export function EmpresasCanvas() {
       const top = cy - bh * 0.5;
 
       ctx.fillStyle = fillColor;
-      ctx.strokeStyle = isGate ? "#F5D061" : "rgba(0, 229, 255, 0.4)";
+      ctx.strokeStyle = isGate ? "#8A5A00" : "rgba(11, 110, 120, 0.4)";
       ctx.lineWidth = isGate ? 2 : 1;
 
       ctx.beginPath();
@@ -56,7 +56,7 @@ export function EmpresasCanvas() {
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = isGate ? "rgba(245, 208, 97, 0.20)" : "rgba(0, 229, 255, 0.12)";
+      ctx.fillStyle = isGate ? "rgba(138, 90, 0, 0.2)" : "rgba(11, 110, 120, 0.12)";
       ctx.beginPath();
       ctx.moveTo(left, top);
       ctx.lineTo(left + 16, top - 16);
@@ -66,22 +66,22 @@ export function EmpresasCanvas() {
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = isGate ? "#F5D061" : "#00E5FF";
+      ctx.fillStyle = isGate ? "#8A5A00" : "#0B6E78";
       ctx.font = "800 11px -apple-system, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(tag, cx, top + 26);
 
-      ctx.fillStyle = "#FFFFFF";
+      ctx.fillStyle = "#0B1F3F";
       ctx.font = "700 13px -apple-system, sans-serif";
       ctx.fillText(label, cx, top + 46);
 
       if (isGate) {
-        ctx.fillStyle = pulseState ? "#10B981" : "#F5D061";
+        ctx.fillStyle = pulseState ? "#10B981" : "#8A5A00";
         ctx.beginPath();
         ctx.arc(cx - 60, top + 66, 4, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.fillStyle = "rgba(11, 31, 63, 0.85)";
         ctx.font = "600 10px -apple-system, sans-serif";
         ctx.textAlign = "left";
         ctx.fillText(pulseState ? "APROBADO" : "REVISIÓN PENDIENTE", cx - 50, top + 69);
@@ -101,7 +101,7 @@ export function EmpresasCanvas() {
     ) {
       if (!ctx) return;
       ctx.save();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+      ctx.strokeStyle = "rgba(11, 31, 63, 0.21)";
       ctx.setLineDash([4, 6]);
       ctx.beginPath();
       ctx.moveTo(x1, y1);
@@ -133,13 +133,13 @@ export function EmpresasCanvas() {
       ctx.clearRect(0, 0, w, h);
 
       const grad = ctx.createRadialGradient(w * 0.5, h * 0.55, 30, w * 0.5, h * 0.55, w * 0.5);
-      grad.addColorStop(0, "rgba(16, 52, 100, 0.45)");
-      grad.addColorStop(0.5, "rgba(10, 30, 60, 0.25)");
-      grad.addColorStop(1, "rgba(6, 17, 34, 0)");
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.45)");
+      grad.addColorStop(0.5, "rgba(252, 250, 244, 0.25)");
+      grad.addColorStop(1, "rgba(247, 241, 228, 0.0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = "rgba(0, 229, 255, 0.08)";
+      ctx.strokeStyle = "rgba(11, 110, 120, 0.08)";
       ctx.lineWidth = 1;
       const gridSpacing = 40;
       for (let x = -w; x < w * 2; x += gridSpacing) {
@@ -154,7 +154,7 @@ export function EmpresasCanvas() {
       const bH = 80;
 
       // Block 1: Ingesta
-      drawAxonBlock(w * 0.2, bY, bW, bH, 50, "#0E2A54", "01. ENTRA", "La información", false);
+      drawAxonBlock(w * 0.2, bY, bW, bH, 50, "#FFFFFF", "01. ENTRA", "La información", false);
 
       // Block 2: Compuerta Humana
       const gateActive = isStatic ? true : Math.sin(t * 2) > 0;
@@ -164,7 +164,7 @@ export function EmpresasCanvas() {
         Math.min(180, w * 0.32),
         bH + 10,
         60,
-        "#173B6E",
+        "#FFFFFF",
         "02. SE REVISA",
         "Una persona aprueba",
         true,
@@ -172,11 +172,11 @@ export function EmpresasCanvas() {
       );
 
       // Block 3: Despacho
-      drawAxonBlock(w * 0.8, bY, bW, bH, 50, "#0E2A54", "03. SALE", "A tus sistemas", false);
+      drawAxonBlock(w * 0.8, bY, bW, bH, 50, "#FFFFFF", "03. SALE", "A tus sistemas", false);
 
       // Flujos
-      drawDataFlow(w * 0.2 + bW * 0.5, bY, w * 0.5 - Math.min(180, w * 0.32) * 0.5, bY - 15, t, "#00E5FF", isStatic);
-      drawDataFlow(w * 0.5 + Math.min(180, w * 0.32) * 0.5, bY - 15, w * 0.8 - bW * 0.5, bY, t + 0.5, "#F5D061", isStatic);
+      drawDataFlow(w * 0.2 + bW * 0.5, bY, w * 0.5 - Math.min(180, w * 0.32) * 0.5, bY - 15, t, "#0B6E78", isStatic);
+      drawDataFlow(w * 0.5 + Math.min(180, w * 0.32) * 0.5, bY - 15, w * 0.8 - bW * 0.5, bY, t + 0.5, "#8A5A00", isStatic);
     }
 
     let isIntersecting = false;
