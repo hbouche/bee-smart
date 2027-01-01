@@ -3,7 +3,7 @@ import { MobileNavigation } from "./mobile-navigation";
 import { AnalyticsPreferencesButton } from "./google-analytics";
 
 type HeaderProps = {
-  active?: "home" | "learn" | "business" | "contact" | "agenda" | "privacy";
+  active?: "home" | "learn" | "business" | "contact" | "agenda" | "privacy" | "blog";
   ctaHref?: string;
   ctaLabel?: string;
 };
@@ -38,6 +38,7 @@ export function SiteHeader({ active = "home", ctaHref = "/agenda/", ctaLabel = "
           <a className={active === "home" ? "active" : ""} href="/" aria-current={active === "home" ? "page" : undefined}>Inicio</a>
           <a className={active === "business" ? "active" : ""} href="/empresas/" aria-current={active === "business" ? "page" : undefined}>Empresas</a>
           <a className={active === "learn" ? "active" : ""} href="/ai-para-todos/" aria-current={active === "learn" ? "page" : undefined}>Cursos personalizados</a>
+          <a className={active === "blog" ? "active" : ""} href="/blog/" aria-current={active === "blog" ? "page" : undefined}>Blog</a>
           <a className={active === "agenda" ? "active" : ""} href="/agenda/" aria-current={active === "agenda" ? "page" : undefined}>Agenda</a>
           <a className={active === "contact" ? "active" : ""} href="/contacto/" aria-current={active === "contact" ? "page" : undefined}>Contacto</a>
         </nav>
@@ -71,6 +72,7 @@ export function SiteFooter() {
               <li><a href="/">Inicio</a></li>
               <li><a href="/empresas/">BEE SMART Empresas</a></li>
               <li><a href="/ai-para-todos/">Cursos personalizados</a></li>
+              <li><a href="/blog/">Blog de IA</a></li>
               <li><a href="/agenda/">Agenda llamada Meet</a></li>
               <li><a href="/contacto/">Canales de Contacto</a></li>
             </ul>

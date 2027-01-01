@@ -1,0 +1,46 @@
+{
+  "type": "Perspectiva",
+  "title": "En Panamá la gente ya usa IA en el trabajo. ¿Y tu empresa?",
+  "seoTitle": "IA en las empresas de Panamá: los datos de 2026 | BEE SMART",
+  "description": "El 44% de los trabajadores dice que la usa, según Konzerta. El reto de 2027 es que deje de ser un esfuerzo de cada quien.",
+  "date": "2027-01-01T12:00:00-05:00",
+  "image": {
+    "src": "/images/ingredienta-session-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Equipo de una empresa en una sesión de trabajo de BEE SMART"
+  },
+  "body": [
+    "Es muy probable que alguien en tu equipo ya use ChatGPT, Gemini o algo parecido para trabajar. La pregunta es si tú lo sabes, y si la empresa le está sacando provecho.",
+    "## Lo que dicen los datos",
+    "- **44% de los trabajadores en Panamá usa IA en sus tareas diarias**, cuatro puntos más que en 2025, según el estudio IA en el trabajo 2026 de Konzerta. Es el porcentaje más bajo de los países medidos: en Perú es 65%.",
+    "- **Panamá sacó 39.3 puntos de 100** en el Índice Latinoamericano de Inteligencia Artificial 2026, de CEPAL y CENIA. Quedó en el grupo de los “adoptantes”, el del medio.",
+    "- **Solo 6.8% de las empresas pequeñas de la región usa IA**, contra 27.6% de las grandes, según ese mismo índice. Es un promedio de América Latina y el Caribe, no un dato de Panamá.",
+    "Son estudios distintos y no se pueden comparar uno a uno. El primero les pregunta a personas; el otro mira a países y empresas.",
+    "## Nuestra lectura",
+    "La gente se adelantó. Cada quien aprendió por su lado, con su cuenta y a su manera. Eso ayuda a esa persona, pero no cambia a la empresa: cuando se va, se lleva lo que aprendió.",
+    "También hay un riesgo. Si nadie ha dicho qué se puede pegar en una IA y qué no, cada uno decide solo qué hacer con los datos de los clientes.",
+    "## Tres cosas para hacer este mes",
+    "1. **Pregunta sin regañar.** ¿Quién usa IA aquí y para qué? Seguro sale una buena idea que ya está funcionando.",
+    "2. **Pon tres reglas en una página.** Qué herramientas se usan, qué datos no se pegan nunca y quién revisa antes de que algo le llegue al cliente.",
+    "3. **Escoge una sola tarea.** La que más se repite. Háganla juntos con IA por dos semanas y anoten qué cambió.",
+    "Ahí empieza la transformación: no en comprar otra herramienta, sino en que el equipo trabaje igual de bien aunque falte la persona que sabe de IA.",
+    "Si quieres un ejemplo concreto, empieza por [las respuestas a cotizaciones](/blog/responder-cotizaciones-workspace-studio/)."
+  ],
+  "sources": [
+    {
+      "name": "En El Medio Panamá, sobre el estudio IA en el trabajo 2026 de Konzerta",
+      "url": "https://www.enelmediopanama.com/2026/03/30/panama-usa-mas-ia-en-el-trabajo-pero-sigue-rezagada-en-la-region/",
+      "date": "2026-03-30T12:00:00-05:00"
+    },
+    {
+      "name": "CEPAL y CENIA: Índice Latinoamericano de Inteligencia Artificial 2026 (PDF)",
+      "url": "https://repositorio.cepal.org/server/api/core/bitstreams/7fa5f56a-cc23-4468-ad32-089c7c5ccbdc/content"
+    },
+    {
+      "name": "La Estrella de Panamá: qué lugar ocupa Panamá en inteligencia artificial",
+      "url": "https://www.laestrella.com.pa/economia/que-lugar-ocupa-panama-en-inteligencia-artificial-KF26675069",
+      "date": "2026-10-21T12:00:00-05:00"
+    }
+  ]
+}

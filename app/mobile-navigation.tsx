@@ -34,6 +34,7 @@ export function MobileNavigation({ active, ctaHref, ctaLabel, email, whatsapp, p
     ["home", "/", "Inicio", "/"],
     ["business", "/empresas/", "Empresas", "/empresas/"],
     ["learn", "/ai-para-todos/", "Cursos personalizados", "/ai-para-todos/"],
+    ["blog", "/blog/", "Blog", "/blog/"],
     ["agenda", "/agenda/", "Agenda una llamada", "/agenda/"],
     ["contact", "/contacto/", "Contacto Directo", "/contacto/"],
     ["privacy", "/privacidad/", "Política de Privacidad", "/privacidad/"]

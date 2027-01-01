@@ -1,0 +1,51 @@
+{
+  "type": "Tutorial",
+  "title": "Cómo preparar respuestas a cotizaciones con IA sin que salga nada sin tu OK",
+  "seoTitle": "Responder cotizaciones con IA en Gmail, paso a paso | BEE SMART",
+  "description": "Un flujo sencillo en Google Workspace Studio: llega el correo, la IA prepara el borrador y tú decides si se envía.",
+  "date": "2027-01-01T12:00:00-05:00",
+  "image": {
+    "src": "/images/home-learning-path-v1-1280.webp",
+    "width": 1280,
+    "height": 853,
+    "alt": "Persona trabajando en su computadora portátil frente a una ventana"
+  },
+  "body": [
+    "Te piden una cotización, el correo se queda abajo y cuando lo ves ya pasaron dos días. Con Google Workspace Studio puedes armar un flujo que deje el borrador listo apenas llega el correo.",
+    "El 14 de diciembre Google agregó dos cosas que lo hacen más útil: el flujo puede arrancar con tus propias etiquetas de Gmail y cualquier acción puede esperar tu aprobación.",
+    "## Qué necesitas",
+    "- Una cuenta de Google Workspace de trabajo. Algunas funciones no están en cuentas personales.",
+    "- Una lista corta de lo que siempre preguntas antes de cotizar: cantidad, fecha, lugar de entrega.",
+    "Los botones aparecen aquí en inglés, como en la guía de Google. En tu cuenta pueden salir en español.",
+    "## Paso a paso",
+    "1. En Gmail, crea la etiqueta **Cotizaciones** y un filtro que la ponga sola, por ejemplo cuando el asunto diga “cotización”. Tiene que ser con filtro: si pones la etiqueta a mano, el flujo no arranca.",
+    "2. Entra a studio.workspace.google.com y toca **New flow**.",
+    "3. Como inicio escoge **When I get an email**. En **Specific emails**, elige tu etiqueta Cotizaciones.",
+    "4. Agrega el paso **Ask Gemini** y pega la instrucción de abajo. Con **Variables** le pasas el texto del correo.",
+    "5. Agrega el paso de Gmail para dejar un borrador de respuesta (**Draft a reply**) y mete ahí lo que escribió Gemini.",
+    "6. Toca **Test run** para probarlo. Cuando salga bien, toca **Turn on**.",
+    "## La instrucción para copiar",
+    "“Lee este correo de un cliente. Escribe una respuesta corta y amable en español. Di qué entendiste que necesita. Si falta la cantidad, la fecha o el lugar de entrega, pregúntalo. No pongas precios, descuentos ni fechas de entrega: eso lo agrega una persona.”",
+    "## Dónde queda el control",
+    "Así como está, el flujo solo deja un borrador. Nada sale hasta que tú lo abras y lo envíes.",
+    "Más adelante puedes cambiar el borrador por **Send a reply**. Si lo haces, abre ese paso y enciende **My approval required**: el flujo se detiene y espera tu respuesta.",
+    "## Nuestra perspectiva",
+    "El truco no es que la IA conteste sola. Es que nunca más empieces de cero. Deja los precios en manos de una persona y prueba primero con correos que te mandes tú mismo.",
+    "Estos pasos salen de la guía oficial de Google. Las pantallas pueden cambiar."
+  ],
+  "sources": [
+    {
+      "name": "Google Workspace Updates: aprobaciones por paso y etiquetas propias (en inglés)",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html",
+      "date": "2026-12-14T12:00:00-05:00"
+    },
+    {
+      "name": "Ayuda de Workspace Studio: crear un flujo desde cero (en inglés)",
+      "url": "https://support.google.com/workspace-studio/answer/16447954?hl=en"
+    },
+    {
+      "name": "Ayuda de Workspace Studio: inicios y pasos disponibles (en inglés)",
+      "url": "https://support.google.com/workspace-studio/answer/16765661?hl=en"
+    }
+  ]
+}

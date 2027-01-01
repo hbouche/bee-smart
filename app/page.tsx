@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "./site-chrome";
+import { posts } from "./blog-data";
+import { PostCard } from "./blog/post-card";
 
 export const metadata: Metadata = {
   title: "BEE SMART | Transformamos empresas con inteligencia artificial",
@@ -337,6 +339,15 @@ export default function HomePage() {
             </div>
           </article>
         </div>
+      </section>
+
+      <section className="blog-more" aria-label="Blog">
+        <div className="eyebrow eyebrow-cyan">BLOG</div>
+        <h2 className="section-title">Lo nuevo de la IA, explicado en simple</h2>
+        <div className="post-grid">
+          {posts.slice(0, 3).map((post) => <PostCard key={post.slug} post={post} heading="h3" />)}
+        </div>
+        <a href="/blog/" className="btn btn-glass" style={{ marginTop: "28px" }}>Ver todo el blog →</a>
       </section>
 
       <SiteFooter />

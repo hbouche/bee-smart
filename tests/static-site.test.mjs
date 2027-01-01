@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 const out = fileURLToPath(new URL("../out/", import.meta.url));
-const routes = ["", "ai-para-todos", "empresas", "agenda", "contacto", "privacidad"];
+const blogFolder = fileURLToPath(new URL("../content/blog/", import.meta.url));
+const posts = readdirSync(blogFolder).map(file => ({ slug: file.replace(/\.json$/, ""), ...JSON.parse(readFileSync(join(blogFolder, file), "utf8")) }));
+const routes = ["", "ai-para-todos", "empresas", "agenda", "contacto", "privacidad", "blog", ...posts.map(post => `blog/${post.slug}`)];
 const read = route => readFileSync(join(out, route, "index.html"), "utf8");
 const markup = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
 for (const route of routes) {
@@ -57,3 +59,24 @@ test("indexación y artefactos de producción", () => {
   assert.match(read("contacto/gracias"), /noindex/);
   assert.equal(existsSync(join(out, "__qa-mobile.html")), false);
 });
+for (const post of posts) {
+  test(`artículo ${post.slug}: fuentes, fecha, textos y datos para Google`, () => {
+    assert.match(post.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(["Noticia", "Tutorial", "Perspectiva"].includes(post.type));
+    assert.match(post.date, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00-05:00$/);
+    assert.ok(Date.parse(post.date) <= Date.now() + 864e5, "Fecha en el futuro");
+    assert.ok(post.seoTitle.length <= 70 && post.description.length <= 160);
+    assert.ok(post.sources.length > 0);
+    for (const source of post.sources) assert.match(source.url, /^https:\/\//);
+    assert.ok(existsSync(join(out, post.image.src)));
+    const text = JSON.stringify(post);
+    assert.doesNotMatch(text, /garantiza(?:do|mos)|Humberto|Jaleel|Julian Goldie/i);
+    for (const match of text.matchAll(/\]\(\/blog\/([^/]+)\/\)/g)) assert.ok(posts.some(other => other.slug === match[1]), `Enlace roto ${match[1]}`);
+    const html = read(`blog/${post.slug}`);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(\[.*?\])<\/script>/)[1]);
+    assert.equal(data[0].headline, post.title);
+    assert.equal(data[0].datePublished, post.date);
+    for (const source of post.sources) assert.ok(data[0].citation.includes(source.url));
+    assert.ok(readFileSync(join(out, "blog/rss.xml"), "utf8").includes(`/blog/${post.slug}/`));
+  });
+}

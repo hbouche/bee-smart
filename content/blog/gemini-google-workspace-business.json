@@ -1,0 +1,38 @@
+{
+  "type": "Noticia",
+  "title": "Gemini para empresas llega a Google Workspace Business: qué revisar antes de encenderlo",
+  "seoTitle": "Gemini en Google Workspace Business: qué cambia | BEE SMART",
+  "description": "Google está sumando su agente de IA a los planes Business. Si tu empresa ya es cliente, alguien tiene que activarlo.",
+  "date": "2027-01-01T12:00:00-05:00",
+  "image": {
+    "src": "/images/home-business-path-v1-1280.webp",
+    "width": 1280,
+    "height": 853,
+    "alt": "Equipo de trabajo revisando inventario y pedidos en una mesa"
+  },
+  "body": [
+    "Si tu empresa usa el correo de Google con su propio dominio, esto te toca. El 16 de diciembre Google anunció que Gemini para empresas, su asistente y agente de IA, entra en los planes Business Starter, Standard y Plus.",
+    "## Qué salió",
+    "Un agente es una IA que no solo contesta: también hace varios pasos seguidos. Según Google, este puede convertir correos y archivos de Drive en un informe, redactar respuestas, agendar reuniones y ordenar archivos.",
+    "- **Business Standard y Plus:** lo tienen en la web, en el celular y dentro de Gmail, Docs, Drive y Calendar.",
+    "- **Business Starter:** solo en la web y en el celular.",
+    "## Ojo: puede que esté apagado",
+    "Para las empresas que ya eran clientes y compran directo a Google, el acceso viene apagado hasta que un superadministrador lo active. Para las nuevas, viene encendido. Google lo está soltando por partes hasta enero de 2027, así que puede que todavía no te aparezca.",
+    "Se revisa entrando a admin.google.com, en **AI and agents > Settings > Gemini for business**. Si sale la opción de activar, ya llegó a tu empresa.",
+    "## Qué revisar antes de encenderlo",
+    "- **Los archivos compartidos.** Antes de darle un asistente a todo el equipo, mira quién puede ver qué en Drive. Es un buen momento para cerrar carpetas que quedaron abiertas.",
+    "- **Lo que no cubre todavía.** Google avisa que Vault, Data Regions y la descarga de datos por cuenta propia no aplican en el lanzamiento. Si tu empresa tiene que guardar registros por ley, consúltalo primero.",
+    "- **El gasto.** Los créditos prepagados por uso vienen apagados. Déjalos así hasta saber cuánto lo usan.",
+    "- **Los datos.** Google dice que no usa el contenido de Workspace para entrenar sus modelos sin permiso.",
+    "## Nuestra perspectiva",
+    "Encenderlo para todos el mismo día no transforma nada. Nosotros empezaríamos con una tarea que se repite cada semana, como el resumen de pedidos o el seguimiento de cotizaciones, con dos o tres personas. Si funciona, se abre a los demás.",
+    "Para empezar por ahí, mira cómo [preparar respuestas a cotizaciones sin perder el control](/blog/responder-cotizaciones-workspace-studio/)."
+  ],
+  "sources": [
+    {
+      "name": "Google Workspace Updates: Gemini para empresas en los planes Business (en inglés)",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
+      "date": "2026-12-16T12:00:00-05:00"
+    }
+  ]
+}
